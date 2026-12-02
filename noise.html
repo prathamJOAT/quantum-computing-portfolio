@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Noise &amp; Error Correction Lab | Pratham Bhandari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero">
+      <div class="eyebrow">Open Quantum Systems &amp; Fault Tolerance</div>
+      <h1>Quantum Noise &amp; Error Correction Lab</h1>
+      <p class="lead">
+        Interactive Kraus-channel density-matrix simulations comparing ideal vs. noisy circuit outcomes,
+        alongside a live 3-qubit bit-flip repetition code demonstrating syndrome detection and recovery.
+      </p>
+    </section>
+
+    <div id="noise-qec-mount"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from './js/theme-nav.js';
+    import { mountNoiseAndQecLab } from './js/noise-qec-lab.js';
+
+    initLayout();
+    mountNoiseAndQecLab('noise-qec-mount');
+  </script>
+</body>
+</html>
+

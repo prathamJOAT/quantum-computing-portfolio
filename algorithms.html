@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Algorithm Laboratory | Pratham Bhandari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero">
+      <div class="eyebrow">Interactive Algorithm Modules</div>
+      <h1>Quantum Algorithm Laboratory</h1>
+      <p class="lead">
+        Functional simulations of foundational quantum algorithms—with problem statements, classical vs. quantum comparisons,
+        unitary circuits, step-by-step statevectors, complexity bounds, and links to Python/Qiskit notebooks.
+      </p>
+    </section>
+
+    <div id="algorithms-lab-mount"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from './js/theme-nav.js';
+    import { mountAlgorithmsLab } from './js/algorithms-lab.js';
+
+    initLayout();
+    mountAlgorithmsLab('algorithms-lab-mount');
+  </script>
+</body>
+</html>
+
