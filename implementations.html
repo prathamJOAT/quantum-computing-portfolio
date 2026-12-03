@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Technical Implementations &amp; Projects | Pratham Bhandari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -18,121 +18,165 @@
   <main id="main-content" class="container">
     <section class="page-hero">
       <div class="eyebrow">Reproducible Code &amp; Simulation Studies</div>
-      <h1>Technical Implementations &amp; GitHub Projects</h1>
+      <h1>Technical Implementations &amp; Repositories</h1>
       <p class="lead">
-        Original Qiskit, PennyLane, and Python simulation implementations—each documented with its problem statement,
-        mathematical basis, circuit architecture, execution instructions, observed outputs, and engineering limitations.
+        Independent Qiskit, PennyLane, and NumPy simulation repositories—documented with mathematical formulation,
+        software architecture, CLI/notebook execution, verified simulator outputs, and engineering limitations.
       </p>
     </section>
 
-    <!-- Project 1: QuantumExperiments -->
-    <article class="card" id="quantum-experiments" style="margin-bottom:1.75rem;">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <h2 style="margin:0;">1. Modular Barren Plateau Validation Framework (<code>QuantumExperiments</code>)</h2>
-        <span class="badge badge-accent">PennyLane &amp; Qiskit CLI</span>
+    <!-- Flagship Project 1: QuantumExperiments -->
+    <article class="flagship-panel reveal" id="quantum-experiments" style="margin-bottom:2.25rem;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-bottom:0.75rem;">
+        <span class="badge badge-accent">01 &middot; Flagship Engineering Framework</span>
+        <span class="badge badge-violet">PennyLane &amp; Qiskit CLI</span>
       </div>
-      <div class="btn-row" style="margin-bottom:1rem;">
-        <a class="btn btn-sm" href="https://github.com/prathamJOAT" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a class="btn btn-sm" href="./research.html">Research Page</a>
+      <h2 style="margin-top:0;">Modular Barren Plateau Validation Framework (<code>QuantumExperiments</code>)</h2>
+      <div class="btn-row" style="margin-bottom:1.25rem;">
+        <a class="btn btn-sm btn-primary" href="https://github.com/prathamJOAT" target="_blank" rel="noopener noreferrer">GitHub Profile &rarr;</a>
+        <a class="btn btn-sm" href="./research.html">Research Dossier</a>
       </div>
-      <div class="grid-2">
+
+      <div class="bento-asym" style="margin-bottom:1.15rem;">
         <div class="card-subtle">
-          <h4 style="margin-top:0;">Objective &amp; Problem Statement</h4>
-          <p style="font-size:0.88rem;">Build an extensible, checkpointed CLI framework to test empirical barren-plateau onset scaling across system sizes, circuit ansätze, open-system noise channels, and dual software backends.</p>
-          <h4>Technical Approach &amp; Architecture</h4>
-          <p style="font-size:0.88rem;margin:0;">Registry pattern for ansätze (<code>BrickWallAnsatz</code>, <code>LongRangeAnsatz</code>) paired with <code>AbstractQuantumBackend</code> (<code>PennyLaneBackend</code> via <code>qml.grad</code>, <code>QiskitBackend</code> via parameter-shift rule), YAML configs, and pickle/CSV checkpoint recovery.</p>
+          <h4 style="margin-top:0;">Problem Statement &amp; Software Architecture</h4>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.85rem;">
+            Build an extensible, crash-resilient CLI framework to test empirical barren-plateau scaling across register sizes,
+            entangling ansätze, Markovian Kraus noise channels, and dual quantum SDKs.
+          </p>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">
+            Uses a registry pattern pairing <code>BrickWallAnsatz</code> / <code>LongRangeAnsatz</code> with
+            <code>AbstractQuantumBackend</code> (<code>PennyLaneBackend</code> via <code>qml.grad</code>;
+            <code>QiskitBackend</code> via parameter-shift), YAML experiment specs, and pickle/CSV checkpoint recovery.
+          </p>
         </div>
+
         <div class="card-subtle">
-          <h4 style="margin-top:0;">Mathematical Foundation</h4>
-          <p style="font-size:0.88rem;">Computes sample gradient variances of $k$-local Pauli-$Z$ expectation values $C(\theta) = \langle Z^{\otimes k} \otimes I^{\otimes (n-k)}\rangle$ across random uniform parameter draws $\theta_{l,j} \sim U[-\pi, \pi]$ under ideal and Kraus noise channels (depolarizing, amplitude/phase damping, bit-flip).</p>
-          <h4>Circuit &amp; Architecture</h4>
-          <pre class="mono" style="font-size:0.75rem;margin:0;">run_experiments.py --study [large_system|architecture|noise|framework]
-  ├─ src/circuits/ (BrickWall, LongRange)
+          <h4 style="margin-top:0;">Mathematical Formulation</h4>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.65rem;">
+            Computes sample gradient variances of $k$-local Pauli-$Z$ expectation values:
+          </p>
+          <div style="padding:0.5rem 0.75rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:6px;font-size:0.88rem;">
+            $$C(\boldsymbol{\theta}) = \langle Z^{\otimes k} \otimes I^{\otimes (n-k)} \rangle, \quad \theta_{l,j} \sim U[-\pi, \pi]$$
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0.65rem 0 0;">
+            Evaluated under ideal unitary evolution and single-qubit depolarizing, amplitude/phase damping, and bit-flip Kraus channels.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="labeled-code" data-label="Module Architecture">
+          <pre style="margin:0;">run_experiments.py --study [large_system|architecture|noise|framework]
+  ├─ src/circuits/   (BrickWallAnsatz, LongRangeAnsatz)
   ├─ src/frameworks/ (PennyLane default.qubit/mixed, Qiskit Aer)
   └─ src/validation/detector.py + src/checkpoint/manager.py</pre>
         </div>
-      </div>
-      <h3>Source Code &amp; Execution Instructions</h3>
-      <pre><code>python -m venv venv &amp;&amp; pip install -r requirements.txt
+        <div class="labeled-code" data-label="CLI Execution">
+          <pre style="margin:0;">python -m venv venv &amp;&amp; pip install -r requirements.txt
 python run_experiments.py --study all --quick
-python run_experiments.py --study framework --backend qiskit</code></pre>
+python run_experiments.py --study framework --backend qiskit</pre>
+        </div>
+      </div>
+
       <div class="grid-2">
-        <div class="card-subtle">
-          <h4 style="margin-top:0;">Results &amp; Challenges / Limitations</h4>
-          <p style="font-size:0.88rem;margin:0;">Produces partial/summary CSVs and validation plots across the four studies. Key engineering lesson: <code>QiskitBackend</code> uses <code>circuit.cnot(...)</code> (pre-Qiskit 1.0 API, replaced by <code>circuit.cx(...)</code> in Qiskit 2.x), and parameter-shift evaluation scales slower than PennyLane's automatic differentiation.</p>
-        </div>
-        <div class="card-subtle">
-          <h4 style="margin-top:0;">What I Learned</h4>
-          <p style="font-size:0.88rem;margin:0;">Designing framework-agnostic quantum abstractions, handling Qiskit's little-endian Pauli string ordering (<code>make_qiskit_observable_string</code>), and building crash-resilient checkpointing for multi-hour simulator sweeps.</p>
-        </div>
+        <details class="qc-accordion">
+          <summary>Outputs &amp; API Limitations Observed</summary>
+          <div class="acc-body">
+            Generates partial/summary CSVs and diagnostic plots across the four studies. Key engineering constraint:
+            <code>QiskitBackend</code> uses <code>circuit.cnot(...)</code> (pre-Qiskit 1.0 API, replaced by <code>circuit.cx(...)</code> in Qiskit 2.x),
+            and parameter-shift evaluation scales slower than PennyLane automatic differentiation.
+          </div>
+        </details>
+        <details class="qc-accordion">
+          <summary>Engineering Takeaways</summary>
+          <div class="acc-body">
+            Designed framework-agnostic quantum backend abstractions, handled Qiskit's little-endian Pauli ordering
+            (<code>make_qiskit_observable_string</code>), and built resumable checkpoint state for multi-hour simulator sweeps.
+          </div>
+        </details>
       </div>
     </article>
 
-    <!-- Project 2: Grover, Teleportation, BB84 -->
-    <article class="card" id="grover-teleportation-bb84" style="margin-bottom:1.75rem;">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <h2 style="margin:0;">2. Grover's Search, Teleportation &amp; BB84 QKD (<code>Grover-teleportation-bb84</code>)</h2>
-        <span class="badge badge-ok">Qiskit 2.3 &amp; AerSimulator</span>
-      </div>
-      <div class="btn-row" style="margin-bottom:1rem;">
-        <a class="btn btn-sm" href="https://github.com/prathamJOAT" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a class="btn btn-sm btn-primary" href="./algorithms.html">Run Live in Algorithm Lab</a>
-      </div>
-      <div class="grid-2">
-        <div class="card-subtle">
-          <h4 style="margin-top:0;">Objective &amp; Technical Approach</h4>
-          <p style="font-size:0.88rem;">Implement and verify three canonical multi-qubit protocols in Qiskit: 2- and 3-qubit Grover amplitude amplification, dynamic-circuit quantum teleportation (<code>qc.if_else</code>), and BB84 key sifting.</p>
-          <h4>Mathematical Foundation</h4>
-          <p style="font-size:0.88rem;margin:0;">Grover iterates $O(\sqrt{2^n})$ reflections; Teleportation projects onto the Bell basis to steer Bob's entangled state up to $Z^{m_0}X^{m_1}$; BB84 exploits conjugate $Z/X$ basis incompatibility.</p>
+    <!-- Supporting Editorial Showcases (Varied Two-Column + Numbered Format) -->
+    <div class="section-divider reveal">
+      <span class="divider-num">02</span>
+      <div class="divider-line"></div>
+      <span class="divider-label">Algorithm &amp; Protocol Implementations</span>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-bottom:1.5rem;">
+      <!-- Project 2 -->
+      <article class="card card-interactive" id="grover-teleportation-bb84">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.65rem;">
+          <span class="badge badge-ok">02 &middot; Qiskit 2.3 &amp; AerSimulator</span>
+          <a class="mono" style="font-size:0.75rem;" href="./algorithms.html">Run Live &rarr;</a>
         </div>
-        <div class="card-subtle">
-          <h4 style="margin-top:0;">Execution &amp; Verified Notebook Outputs</h4>
-          <pre style="font-size:0.75rem;margin-top:0;">sim = AerSimulator()
+        <h3 style="margin-top:0;">Grover Search, Teleportation &amp; BB84 QKD</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">
+          Multi-qubit protocol suite verifying 2- and 3-qubit Grover amplitude amplification ($O(\sqrt{2^n})$ reflections),
+          dynamic-circuit teleportation (<code>qc.if_else</code> with conditional $Z^{m_0}X^{m_1}$ recovery), and conjugate $Z/X$ BB84 key sifting.
+        </p>
+        <div class="labeled-code" data-label="Verified AerSimulator Output">
+          <pre style="margin:0;">sim = AerSimulator()
 counts = sim.run(grover_3qubit('101'), shots=1000).result().get_counts()
 # Observed output: {'101': 938, ...} (93.8% target probability)
-# BB84 (n_bits=20): 11 sifted shared bits from matching Z/X bases</pre>
-          <p style="font-size:0.86rem;margin:0;"><strong>Limitations &amp; Learning:</strong> Ideal noiseless simulator runs without an active eavesdropper noise channel; reinforced dynamic classical-control syntax in modern Qiskit.</p>
+# BB84 (n_bits=20): 11 sifted bits across matching Z/X bases</pre>
         </div>
-      </div>
-    </article>
+        <details class="qc-accordion" style="margin-top:0.75rem;">
+          <summary>Scope &amp; Limitations</summary>
+          <div class="acc-body">
+            Runs noiseless ideal Aer simulation without an active eavesdropper intercept-resend error model in the baseline BB84 script;
+            reinforced modern Qiskit dynamic classical-control syntax.
+          </div>
+        </details>
+      </article>
 
-    <!-- Project 3: QuantumBattleships -->
-    <article class="card" id="quantum-battleships" style="margin-bottom:1.75rem;">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <h2 style="margin:0;">3. Quantum Battleship Engine (<code>QuantumBattleships</code>)</h2>
-        <span class="badge badge-accent">Streamlit + Qiskit Aer</span>
-      </div>
-      <div class="btn-row" style="margin-bottom:1rem;">
-        <a class="btn btn-sm" href="https://github.com/prathamJOAT" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a class="btn btn-sm" href="./lab.html">Test Bell Circuits in Lab</a>
-      </div>
-      <div class="grid-2">
-        <div class="card-subtle">
-          <h4 style="margin-top:0;">Objective &amp; Architecture</h4>
-          <p style="font-size:0.88rem;">Build an interactive two-player strategy game separating UI (<code>app.py</code>) from a Qiskit circuit engine (<code>quantum_engine.py</code>) that inspects <code>Statevector</code> amplitudes and executes 1-shot measurements.</p>
-          <pre style="font-size:0.75rem;margin:0;">pip install -r requirements.txt
-streamlit run app.py</pre>
+      <!-- Project 3 -->
+      <article class="card card-interactive" id="quantum-battleships">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.65rem;">
+          <span class="badge badge-violet">03 &middot; Streamlit + Qiskit Aer</span>
+          <a class="mono" style="font-size:0.75rem;" href="./lab.html">Test Bell Circuit &rarr;</a>
         </div>
-        <div class="card-subtle">
-          <h4 style="margin-top:0;">Mathematical Basis, Limitations &amp; Learning</h4>
-          <p style="font-size:0.88rem;margin:0;"><code>create_ship_superposition()</code> applies $H|0\rangle$ and collapses one shot to place ships; <code>fire_torpedo()</code> constructs a Bell state $|\Phi^+\rangle$ and inspects entanglement collapse. <strong>Limitation:</strong> Hit evaluation compares classical cell indices alongside the Bell circuit rather than encoding the entire board as a multi-qubit unitary; taught clean separation of quantum backends from interactive UI state.</p>
+        <h3 style="margin-top:0;">Quantum Battleship Engine (<code>QuantumBattleships</code>)</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">
+          Two-player strategy application separating the Streamlit UI (<code>app.py</code>) from a Qiskit circuit engine (<code>quantum_engine.py</code>)
+          that inspects exact <code>Statevector</code> amplitudes and executes 1-shot collapses.
+        </p>
+        <div class="labeled-code" data-label="Python · Streamlit">
+          <pre style="margin:0;">pip install -r requirements.txt
+streamlit run app.py
+# create_ship_superposition(): H|0⟩ 1-shot collapse
+# fire_torpedo(): Bell state |Φ+⟩ entanglement probe</pre>
         </div>
-      </div>
-    </article>
+        <details class="qc-accordion" style="margin-top:0.75rem;">
+          <summary>Design Scope &amp; Limitations</summary>
+          <div class="acc-body">
+            Hit verification compares classical grid coordinates alongside the Bell-pair measurement rather than encoding the entire game board
+            inside a multi-qubit unitary; taught clean decoupling of quantum circuit services from UI state.
+          </div>
+        </details>
+      </article>
+    </div>
 
-    <!-- Project 4: Quantum.ipynb -->
-    <article class="card" id="basic-implementations">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <h2 style="margin:0;">4. Foundational Qiskit &amp; NumPy Implementations (<code>Quantum.ipynb</code>)</h2>
-        <span class="badge">Colab / Jupyter Notebook</span>
+    <!-- Project 4: Full-Width Compact Showcase -->
+    <article class="showcase-row reveal" id="basic-implementations">
+      <div class="showcase-num">04</div>
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.35rem;">
+          <h3 style="margin:0;">Foundational Qiskit &amp; NumPy Verification Notebook (<code>Quantum.ipynb</code>)</h3>
+          <span class="badge">Colab / Jupyter</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">
+          Self-study notebook cross-checking Qiskit <code>Statevector</code> and <code>AerSimulator</code> results against explicit NumPy matrix algebra
+          (<code>H @ zero</code>, <code>np.kron</code>), 1,000-shot Hadamard histograms, Bell-state correlations, and 2-qubit Deutsch-Jozsa
+          (<code>constant: {'00': 1000}</code>, <code>balanced: {'01': 1000}</code>).
+        </p>
       </div>
-      <div class="btn-row" style="margin-bottom:1rem;">
-        <a class="btn btn-sm" href="./Quantum.ipynb" download>Download Quantum.ipynb</a>
-        <a class="btn btn-sm" href="./foundations.html">Mathematical Foundations</a>
+      <div style="display:flex;flex-direction:column;gap:0.45rem;">
+        <a class="btn btn-sm btn-primary" href="./Quantum.ipynb" download>Download .ipynb</a>
+        <a class="btn btn-sm" href="./foundations.html">Math Reference</a>
       </div>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0;">
-        Self-study verification notebook cross-checking Qiskit <code>Statevector</code> and <code>AerSimulator</code> outputs against explicit NumPy matrix algebra (<code>H @ zero</code>, <code>np.kron</code>), 1,000-shot Hadamard histograms, Bell-state correlations, and 2-qubit Deutsch-Jozsa (<code>constant: {'00': 1000}</code>, <code>balanced: {'01': 1000}</code>).
-      </p>
     </article>
   </main>
 
@@ -143,4 +187,3 @@ streamlit run app.py</pre>
   </script>
 </body>
 </html>
-

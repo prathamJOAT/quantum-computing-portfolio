@@ -18,9 +18,9 @@ export function mountBlochVisualizer(containerId) {
 
   root.innerHTML = `
     <div class="grid-2">
-      <div class="card">
+      <div class="instrument-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-          <h3 style="margin:0;">3D Bloch Sphere</h3>
+          <h3 style="margin:0;">3D Bloch Sphere Projection</h3>
           <span class="badge badge-accent">Drag canvas to orbit</span>
         </div>
         <canvas id="bloch-canvas" width="440" height="380" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;cursor:grab;"></canvas>
@@ -30,8 +30,8 @@ export function mountBlochVisualizer(containerId) {
         </p>
       </div>
 
-      <div class="card">
-        <h3 style="margin-top:0;">State &amp; Gate Controls</h3>
+      <div class="instrument-panel">
+        <h3 style="margin-top:0;">State &amp; Unitary Controls</h3>
         <div style="margin-bottom:0.85rem;">
           <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:0.35rem;">PRESET STATES</div>
           <div class="btn-row" style="margin-top:0;">
@@ -77,6 +77,48 @@ export function mountBlochVisualizer(containerId) {
   let camYaw = 0.68;
   let camPitch = 0.32;
   let lastOp = 'Initialized to |0⟩';
+  let dispVec = { x: 0, y: 0, z: 1 };
+  let startVec = { x: 0, y: 0, z: 1 };
+  let targetVec = { x: 0, y: 0, z: 1 };
+  let animT = 1;
+  let animRaf = null;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function animateToCurrentState() {
+    const nextB = stateToBloch(state[0], state[1]);
+    startVec = { ...dispVec };
+    targetVec = { x: nextB.x, y: nextB.y, z: nextB.z };
+    if (reduceMotion) {
+      dispVec = { ...targetVec };
+      animT = 1;
+      render();
+      return;
+    }
+    animT = 0;
+    if (animRaf) cancelAnimationFrame(animRaf);
+    const step = () => {
+      animT = Math.min(1, animT + 0.075);
+      const ease = 1 - Math.pow(1 - animT, 3);
+      let vx = startVec.x + (targetVec.x - startVec.x) * ease;
+      let vy = startVec.y + (targetVec.y - startVec.y) * ease;
+      let vz = startVec.z + (targetVec.z - startVec.z) * ease;
+      const len = Math.hypot(vx, vy, vz);
+      if (len > 1e-4) {
+        vx /= len;
+        vy /= len;
+        vz /= len;
+      }
+      dispVec = { x: vx, y: vy, z: vz };
+      render();
+      if (animT < 1) {
+        animRaf = requestAnimationFrame(step);
+      } else {
+        dispVec = { ...targetVec };
+        render();
+      }
+    };
+    animRaf = requestAnimationFrame(step);
+  }
 
   const canvas = document.getElementById('bloch-canvas');
   const ctx = canvas.getContext('2d');
@@ -85,41 +127,42 @@ export function mountBlochVisualizer(containerId) {
   const readout = document.getElementById('bloch-readout');
 
   function getColors() {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
     return {
-      bg: dark ? '#111921' : '#ffffff',
-      ring: dark ? 'rgba(143, 163, 184, 0.22)' : 'rgba(71, 85, 105, 0.2)',
-      axis: dark ? 'rgba(143, 163, 184, 0.55)' : 'rgba(71, 85, 105, 0.55)',
-      text: dark ? '#cbd5e1' : '#1e293b',
-      vec: dark ? '#38bdf8' : '#0369a1',
-      tip: dark ? '#34d399' : '#0f766e',
+      glowInner: dark ? 'rgba(81, 214, 246, 0.08)' : 'rgba(2, 132, 199, 0.06)',
+      ring: dark ? 'rgba(81, 214, 246, 0.24)' : 'rgba(2, 132, 199, 0.22)',
+      meridian: dark ? 'rgba(154, 173, 196, 0.16)' : 'rgba(71, 85, 105, 0.16)',
+      axis: dark ? 'rgba(154, 173, 196, 0.48)' : 'rgba(71, 85, 105, 0.5)',
+      text: dark ? '#DCE6F2' : '#1E293B',
+      vecStart: dark ? '#9B8CFF' : '#6D28D9',
+      vecEnd: dark ? '#51D6F6' : '#0284C7',
+      tip: dark ? '#51D6F6' : '#0284C7',
     };
   }
 
-  function project(x, y, z) {
+  function project(x, y, z, cx, cy, scale) {
     // Rotate around Z (yaw) then X (pitch) for intuitive Z-up view
-    const cy = Math.cos(camYaw);
-    const sy = Math.sin(camYaw);
-    const x1 = x * cy - y * sy;
-    const y1 = x * sy + y * cy;
+    const cyaw = Math.cos(camYaw);
+    const syaw = Math.sin(camYaw);
+    const x1 = x * cyaw - y * syaw;
+    const y1 = x * syaw + y * cyaw;
     const cp = Math.cos(camPitch);
     const sp = Math.sin(camPitch);
     const y2 = y1 * cp - z * sp;
     const z2 = y1 * sp + z * cp;
-    const scale = 135;
     return {
-      sx: canvas.width / 2 + x1 * scale,
-      sy: canvas.height / 2 - z2 * scale,
+      sx: cx + x1 * scale,
+      sy: cy - z2 * scale,
       depth: y2,
     };
   }
 
-  function drawCircle(pts, color, dashed = false) {
+  function drawCircle(pts, color, dashed, cx, cy, scale) {
     ctx.save();
     ctx.beginPath();
     if (dashed) ctx.setLineDash([4, 4]);
     pts.forEach((p, idx) => {
-      const pr = project(p[0], p[1], p[2]);
+      const pr = project(p[0], p[1], p[2], cx, cy, scale);
       if (idx === 0) ctx.moveTo(pr.sx, pr.sy);
       else ctx.lineTo(pr.sx, pr.sy);
     });
@@ -130,15 +173,32 @@ export function mountBlochVisualizer(containerId) {
   }
 
   function render() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = Math.min(440, canvas.parentElement?.clientWidth || 440);
+    const cssH = 380;
+    if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cx = cssW / 2;
+    const cy = cssH / 2;
+    const scale = Math.min(135, cssW * 0.31);
     const colors = getColors();
     const bloch = stateToBloch(state[0], state[1]);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, cssW, cssH);
 
-    // Outer sphere silhouette
+    // Subtle interior sphere glow + silhouette
+    const bgGrad = ctx.createRadialGradient(cx - scale * 0.25, cy - scale * 0.25, scale * 0.1, cx, cy, scale);
+    bgGrad.addColorStop(0, colors.glowInner);
+    bgGrad.addColorStop(1, 'transparent');
     ctx.beginPath();
-    ctx.arc(canvas.width / 2, canvas.height / 2, 135, 0, Math.PI * 2);
+    ctx.arc(cx, cy, scale, 0, Math.PI * 2);
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
     ctx.strokeStyle = colors.ring;
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
 
     // Equator + meridians
@@ -152,9 +212,9 @@ export function mountBlochVisualizer(containerId) {
       mx.push([Math.cos(t), 0, Math.sin(t)]);
       my.push([0, Math.cos(t), Math.sin(t)]);
     }
-    drawCircle(eq, colors.ring, false);
-    drawCircle(mx, colors.ring, true);
-    drawCircle(my, colors.ring, true);
+    drawCircle(eq, colors.ring, false, cx, cy, scale);
+    drawCircle(mx, colors.meridian, true, cx, cy, scale);
+    drawCircle(my, colors.meridian, true, cx, cy, scale);
 
     // Axes: X, Y, Z
     const axes = [
@@ -162,10 +222,10 @@ export function mountBlochVisualizer(containerId) {
       { from: [0, -1.15, 0], to: [0, 1.15, 0], posLbl: '|i⟩ (+y)', negLbl: '|−i⟩' },
       { from: [0, 0, -1.15], to: [0, 0, 1.15], posLbl: '|0⟩ (+z)', negLbl: '|1⟩ (−z)' },
     ];
-    ctx.font = '12px JetBrains Mono, monospace';
+    ctx.font = '11.5px JetBrains Mono, monospace';
     axes.forEach((ax) => {
-      const p1 = project(...ax.from);
-      const p2 = project(...ax.to);
+      const p1 = project(...ax.from, cx, cy, scale);
+      const p2 = project(...ax.to, cx, cy, scale);
       ctx.beginPath();
       ctx.moveTo(p1.sx, p1.sy);
       ctx.lineTo(p2.sx, p2.sy);
@@ -177,10 +237,26 @@ export function mountBlochVisualizer(containerId) {
       ctx.fillText(ax.negLbl, p1.sx - 18, p1.sy + 12);
     });
 
-    // Bloch vector arrow
-    const origin = project(0, 0, 0);
-    const tip = project(bloch.x, bloch.y, bloch.z);
-    const xyProj = project(bloch.x, bloch.y, 0);
+    // Animated Bloch vector arrow (with subtle previous-tip ghost ring while transitioning)
+    const drawVx = animT < 1 ? dispVec.x : bloch.x;
+    const drawVy = animT < 1 ? dispVec.y : bloch.y;
+    const drawVz = animT < 1 ? dispVec.z : bloch.z;
+    const origin = project(0, 0, 0, cx, cy, scale);
+    const tip = project(drawVx, drawVy, drawVz, cx, cy, scale);
+    const xyProj = project(drawVx, drawVy, 0, cx, cy, scale);
+
+    if (animT < 1) {
+      const ghostTip = project(startVec.x, startVec.y, startVec.z, cx, cy, scale);
+      ctx.save();
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(ghostTip.sx, ghostTip.sy);
+      ctx.lineTo(tip.sx, tip.sy);
+      ctx.strokeStyle = colors.vecStart;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // Projection drop line onto equatorial plane
     ctx.save();
@@ -193,17 +269,23 @@ export function mountBlochVisualizer(containerId) {
     ctx.stroke();
     ctx.restore();
 
+    const vecGrad = ctx.createLinearGradient(origin.sx, origin.sy, tip.sx, tip.sy);
+    vecGrad.addColorStop(0, colors.vecStart);
+    vecGrad.addColorStop(1, colors.vecEnd);
     ctx.beginPath();
     ctx.moveTo(origin.sx, origin.sy);
     ctx.lineTo(tip.sx, tip.sy);
-    ctx.strokeStyle = colors.vec;
-    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = vecGrad;
+    ctx.lineWidth = 3;
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(tip.sx, tip.sy, 5.5, 0, Math.PI * 2);
+    ctx.arc(tip.sx, tip.sy, 6, 0, Math.PI * 2);
     ctx.fillStyle = colors.tip;
+    ctx.shadowColor = colors.tip;
+    ctx.shadowBlur = 12;
     ctx.fill();
+    ctx.shadowBlur = 0;
 
     // Update numeric readout
     const degTheta = (bloch.theta * 180) / Math.PI;
@@ -261,7 +343,7 @@ export function mountBlochVisualizer(containerId) {
         state = applySingleQubitGate(state, 1, 0, GATES.Z);
       }
       lastOp = `Preset state: |${p}⟩`;
-      render();
+      animateToCurrentState();
     });
   });
 
@@ -271,7 +353,7 @@ export function mountBlochVisualizer(containerId) {
       const g = btn.dataset.gate;
       state = applySingleQubitGate(state, 1, 0, GATES[g]);
       lastOp = `Applied ${g} gate`;
-      render();
+      animateToCurrentState();
     });
   });
 
@@ -288,11 +370,12 @@ export function mountBlochVisualizer(containerId) {
       const mat = ax === 'Rx' ? rxMatrix(rad) : ax === 'Ry' ? ryMatrix(rad) : rzMatrix(rad);
       state = applySingleQubitGate(state, 1, 0, mat);
       lastOp = `Applied ${ax}(${deg}°)`;
-      render();
+      animateToCurrentState();
     });
   });
 
   window.addEventListener('themechange', render);
+  window.addEventListener('resize', render);
   render();
 }
 

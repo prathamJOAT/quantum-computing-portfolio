@@ -285,7 +285,7 @@ export function mountNoiseAndQecLab(containerId) {
         <div class="card-subtle mono" style="font-size:0.78rem;line-height:1.7;">
           <div><strong>6. Recovered Code State:</strong> ${recovered.map((z,i)=> (z.re*z.re>1e-6 ? `${fmtComplex(z,3)}|${i.toString(2).padStart(3,'0')}⟩` : '')).filter(Boolean).join(' + ')}</div>
           <div><strong>7. Decoded q0 State:</strong> ${decoded[0].re.toFixed(3)}|0⟩ + ${decoded[4].re.toFixed(3)}|1⟩</div>
-          <div style="margin-top:0.5rem;font-size:0.86rem;color:${decodedOverlap > 0.99 ? 'var(--accent-2)' : 'var(--danger)'};">
+          <div style="margin-top:0.5rem;font-size:0.86rem;color:${decodedOverlap > 0.99 ? 'var(--ok)' : 'var(--danger)'};">
             <strong>Logical State Fidelity = ${decodedOverlap.toFixed(6)}</strong>
             ${decodedOverlap > 0.99 ? ' (Exact recovery!)' : ' (Logical X-flip error: 2 bit-flips exceed code distance d=3)'}
           </div>

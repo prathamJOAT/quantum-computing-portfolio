@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantum Lab &amp; Bloch Sphere | Pratham Bhandari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -18,20 +18,28 @@
   <main id="main-content" class="container">
     <section class="page-hero">
       <div class="eyebrow">Interactive Simulation Laboratory</div>
-      <h1>Quantum Circuit Playground &amp; 3D Bloch Sphere</h1>
+      <h1>Quantum Circuit IDE &amp; 3D Bloch Sphere</h1>
       <p class="lead">
         Build and step through 1–4 qubit quantum circuits using exact complex statevector linear algebra,
-        and visualize single-qubit pure states in three dimensions.
+        and inspect single-qubit superpositions and relative phases in three dimensions.
       </p>
     </section>
 
-    <section>
-      <h2>1. Interactive Quantum Circuit Playground</h2>
+    <section class="reveal">
+      <div class="section-divider">
+        <span class="divider-num">01</span>
+        <div class="divider-line"></div>
+        <span class="divider-label">Circuit Builder IDE</span>
+      </div>
       <div id="circuit-playground-mount"></div>
     </section>
 
-    <section style="margin-top:2.5rem;">
-      <h2>2. Interactive 3D Bloch Sphere Visualizer</h2>
+    <section class="section-block reveal">
+      <div class="section-divider">
+        <span class="divider-num">02</span>
+        <div class="divider-line"></div>
+        <span class="divider-label">Single-Qubit Geometry</span>
+      </div>
       <div id="bloch-visualizer-mount"></div>
     </section>
   </main>

@@ -31,6 +31,7 @@ export function mountCircuitPlayground(containerId) {
   let stepIndex = nCols; // nCols = run full circuit; 0..nCols-1 = partial up to column
   let pendingControl = null; // { col, qubit } for 2-qubit gate wiring
   let lastShots = null;
+  let lastPlaced = null; // { q, col } for micro-pop feedback
 
   // Start with a clean H|0> demonstration on qubit 0 so user sees live math immediately
   grid[0][0] = { gate: 'H' };
@@ -92,52 +93,58 @@ export function mountCircuitPlayground(containerId) {
         $(\\mathbb{C}^{2^n})$ in your browser. It is mathematically exact for ideal gates and does not connect to physical quantum hardware.
       </div>
 
-      <div class="card" style="margin-bottom:1.25rem;">
-        <div class="controls-row">
-          <div class="control-group">
-            <label for="pg-qubits">QUBITS</label>
-            <select id="pg-qubits">
-              <option value="1">1 Qubit</option>
-              <option value="2" selected>2 Qubits</option>
-              <option value="3">3 Qubits</option>
-              <option value="4">4 Qubits</option>
-            </select>
-          </div>
-          <div class="control-group">
-            <label for="pg-angle">ROTATION θ (Rx/Ry/Rz)</label>
-            <input id="pg-angle" type="number" min="-360" max="360" step="15" value="${currentAngleDeg}" style="width:92px;" />
+      <div class="instrument-panel" style="margin-bottom:1.4rem;">
+        <div class="controls-row" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.85rem;">
+          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:flex-end;">
+            <div class="control-group">
+              <label for="pg-qubits">REGISTER</label>
+              <select id="pg-qubits">
+                <option value="1">1 Qubit</option>
+                <option value="2" selected>2 Qubits</option>
+                <option value="3">3 Qubits</option>
+                <option value="4">4 Qubits</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="pg-angle">ROTATION θ°</label>
+              <input id="pg-angle" type="number" min="-360" max="360" step="15" value="${currentAngleDeg}" style="width:88px;" />
+            </div>
           </div>
           <div class="control-group">
             <label>PRESETS</label>
             <div class="btn-row" style="margin-top:0;">
-              <button class="btn btn-sm pg-preset" data-preset="hadamard">H|0⟩ Superposition</button>
+              <button class="btn btn-sm pg-preset" data-preset="hadamard">H|0⟩</button>
               <button class="btn btn-sm pg-preset" data-preset="bell">Bell |Φ+⟩</button>
-              <button class="btn btn-sm pg-preset" data-preset="ghz">3-Qubit GHZ</button>
-              <button class="btn btn-sm" id="pg-clear">Clear Circuit</button>
+              <button class="btn btn-sm pg-preset" data-preset="ghz">3Q GHZ</button>
+              <button class="btn btn-sm" id="pg-clear">Clear</button>
             </div>
           </div>
         </div>
 
-        <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:0.35rem;">
-          GATE PALETTE — Drag a gate onto a wire slot OR select a gate and click a slot (click a filled slot to remove)
-        </div>
-        <div class="gate-palette" id="pg-palette">
-          ${[...SINGLE_GATES, ...TWO_QUBIT_GATES].map((g) => `
-            <button type="button" draggable="true" data-gate="${g}" class="gate-chip ${selectedGate === g ? 'selected' : ''}">${g}</button>
-          `).join('')}
-        </div>
-        <div id="pg-wire-hint" class="mono" style="font-size:0.76rem;color:var(--warn);min-height:1.1rem;margin-bottom:0.45rem;"></div>
+        <div class="lab-ide">
+          <aside class="gate-sidebar" aria-label="Gate palette">
+            <div class="mono" style="font-size:0.68rem;color:var(--accent);letter-spacing:0.08em;">GATE PALETTE</div>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin:0.25rem 0 0.55rem;line-height:1.4;">
+              Drag onto a wire slot or click gate &rarr; slot (click filled slot to remove).
+            </p>
+            <div class="gate-palette" id="pg-palette">
+              ${[...SINGLE_GATES, ...TWO_QUBIT_GATES].map((g) => `
+                <button type="button" draggable="true" data-gate="${g}" class="gate-chip ${selectedGate === g ? 'selected' : ''}">${g}</button>
+              `).join('')}
+            </div>
+          </aside>
 
-        <div class="circuit-grid" id="pg-grid"></div>
-
-        <div class="btn-row" style="align-items:center;justify-content:space-between;">
-          <div class="btn-row" style="margin-top:0;">
-            <button class="btn btn-sm" id="pg-step-reset">Step 0 (Reset)</button>
-            <button class="btn btn-sm" id="pg-step-next">Next Step</button>
-            <button class="btn btn-sm btn-primary" id="pg-run-all">Run Full Circuit</button>
-          </div>
-          <div class="btn-row" style="margin-top:0;">
-            <button class="btn btn-sm" id="pg-sample-shots">Simulate 1,024 Shots</button>
+          <div>
+            <div id="pg-wire-hint" class="mono" style="font-size:0.75rem;color:var(--warn);min-height:1.15rem;margin-bottom:0.45rem;"></div>
+            <div class="circuit-grid" id="pg-grid"></div>
+            <div class="btn-row" style="align-items:center;justify-content:space-between;margin-top:0.9rem;">
+              <div class="btn-row" style="margin-top:0;">
+                <button class="btn btn-sm" id="pg-step-reset">Step 0</button>
+                <button class="btn btn-sm" id="pg-step-next">Next Step &rarr;</button>
+                <button class="btn btn-sm btn-primary" id="pg-run-all">Run Full Circuit</button>
+              </div>
+              <button class="btn btn-sm" id="pg-sample-shots">Simulate 1,024 Shots</button>
+            </div>
           </div>
         </div>
       </div>
@@ -145,7 +152,7 @@ export function mountCircuitPlayground(containerId) {
       <div class="grid-2">
         <div class="card">
           <h3 style="margin-top:0;">Statevector &amp; Intermediate Evolution</h3>
-          <div id="pg-dirac" class="card-subtle mono" style="font-size:0.84rem;margin-bottom:0.85rem;word-break:break-word;"></div>
+          <div id="pg-dirac" class="card-subtle mono" style="font-size:0.84rem;margin-bottom:0.85rem;word-break:break-word;border-left:2px solid var(--accent);"></div>
           <div id="pg-math-note" style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.85rem;"></div>
           <div id="pg-history" style="font-size:0.8rem;max-height:220px;overflow-y:auto;"></div>
         </div>
@@ -173,6 +180,7 @@ export function mountCircuitPlayground(containerId) {
         const isActive = stepIndex > col;
         let cls = 'circuit-slot';
         if (isActive) cls += ' active-step';
+        if (lastPlaced && lastPlaced.q === q && lastPlaced.col === col) cls += ' just-placed';
         let label = '';
         if (cell) {
           if (cell.role === 'control') {
@@ -238,8 +246,10 @@ export function mountCircuitPlayground(containerId) {
       grid[pendingControl.qubit][col] = { gate: pendingControl.gate, role: 'control', pairWith: q };
       grid[q][col] = { gate: pendingControl.gate, role: 'target', pairWith: pendingControl.qubit };
       pendingControl = null;
+      lastPlaced = { q, col };
       hintEl.textContent = '';
       renderDynamic();
+      lastPlaced = null;
       return;
     }
 
@@ -264,8 +274,10 @@ export function mountCircuitPlayground(containerId) {
     grid[q][col] = SINGLE_GATES.includes(selectedGate) && selectedGate.startsWith('R')
       ? { gate: selectedGate, angle: currentAngleDeg }
       : { gate: selectedGate };
+    lastPlaced = { q, col };
     hintEl.textContent = '';
     renderDynamic();
+    lastPlaced = null;
   }
 
   function renderDynamic() {

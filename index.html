@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pratham Bhandari | Quantum Computing Research &amp; Engineering Portfolio</title>
-  <meta name="description" content="Quantum Computing Research and Engineering Portfolio of Pratham Bhandari (EXTC Undergraduate, Thadomal Shahani Engineering College)." />
+  <title>Pratham Bhandari | Quantum Computing Research &amp; Engineering</title>
+  <meta name="description" content="Interactive Quantum Computing Research and Engineering Portfolio of Pratham Bhandari — Interactive Bloch Sphere, Research Explorer, EXTC-to-Quantum Bridge, and Quantum Labs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -16,149 +16,355 @@
 <body>
   <header id="site-header"></header>
 
-  <main id="main-content" class="container">
-    <section class="page-hero">
-      <div class="eyebrow">Academic &amp; Technical Portfolio</div>
-      <h1>Pratham Bhandari</h1>
-      <p class="lead">
-        Undergraduate in <strong>Electronics &amp; Telecommunication Engineering</strong> at
-        <strong>Thadomal Shahani Engineering College</strong> (CGPA: <code>8.20 / 10</code>).
-        Transitioning from signal processing, hardware systems, and machine learning toward
-        <strong>Quantum Computing, Quantum Algorithms, Quantum Information Science, and Quantum Machine Learning</strong>.
+  <main id="main-content">
+    <!-- ── HERO: Two-Column Asymmetric Layout + Interactive Bloch Sandbox ── -->
+    <section class="container hero-split" aria-label="Introduction and interactive Bloch sphere">
+      <div>
+        <div class="eyebrow">QUANTUM COMPUTING &amp; ENGINEERING</div>
+        <h1 class="hero-title">
+          Exploring the Intersection of Physics, Computation and
+          <span class="text-accent">Quantum Information.</span>
+        </h1>
+        <div class="hero-identity">
+          <strong>Pratham Bhandari</strong>
+          <span class="sep">|</span>
+          <span class="muted">Electronics &amp; Telecommunication Engineering &middot; Quantum Computing Research</span>
+        </div>
+        <p class="lead" style="margin-bottom:0;">
+          Transitioning from physics and electronics engineering (Thadomal Shahani Engineering College, CGPA
+          <code>8.20/10</code>) into variational quantum circuits,
+          algorithmic speedup analysis, and exact classical simulation.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="./research.html">Explore My Research &rarr;</a>
+          <a class="btn" href="./lab.html">Enter Quantum Lab</a>
+        </div>
+
+        <div class="hero-utility-links">
+          <a href="https://github.com/prathamJOAT" target="_blank" rel="noopener noreferrer">GitHub (QC)</a>
+          <span>&middot;</span>
+          <a href="https://github.com/PrathamB001" target="_blank" rel="noopener noreferrer">GitHub (Eng)</a>
+          <span>&middot;</span>
+          <a href="https://www.linkedin.com/in/pratham-bhandari-b9b003263/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span>&middot;</span>
+          <a href="mailto:prathambhandari108@gmail.com">prathambhandari108@gmail.com</a>
+        </div>
+      </div>
+
+      <aside class="hero-visual-panel spotlight-surface" aria-label="Interactive Bloch sphere and gate simulator">
+        <div class="hero-visual-head">
+          <span class="mono" style="font-size:0.7rem;color:var(--accent);letter-spacing:0.08em;">DRAG TO ORBIT &middot; REAL QUANTUM-CORE ENGINE</span>
+          <span class="badge badge-violet" id="hero-state-badge">Preset |+⟩ = H|0⟩</span>
+        </div>
+
+        <div class="hero-visual-canvas-wrap">
+          <canvas id="hero-quantum-canvas" width="400" height="290" style="cursor:grab;touch-action:none;"></canvas>
+        </div>
+
+        <div class="hero-controls-grid">
+          <div class="hero-control-row">
+            <span class="hero-control-lbl">STATE</span>
+            <button type="button" class="hero-state-btn" data-preset="0">|0⟩</button>
+            <button type="button" class="hero-state-btn" data-preset="1">|1⟩</button>
+            <button type="button" class="hero-state-btn active" data-preset="plus">|+⟩</button>
+            <button type="button" class="hero-state-btn" data-preset="minus">|−⟩</button>
+          </div>
+          <div class="hero-control-row">
+            <span class="hero-control-lbl">GATE</span>
+            <button type="button" class="hero-gate-btn" data-gate="X" title="Pauli-X bit flip">X</button>
+            <button type="button" class="hero-gate-btn" data-gate="Y" title="Pauli-Y bit+phase flip">Y</button>
+            <button type="button" class="hero-gate-btn" data-gate="Z" title="Pauli-Z phase flip">Z</button>
+            <button type="button" class="hero-gate-btn" data-gate="H" title="Hadamard superposition">H</button>
+            <span class="mono" id="hero-gate-trace" style="font-size:0.69rem;color:var(--text-muted);margin-left:auto;">|0⟩ &rarr; H</span>
+          </div>
+        </div>
+
+        <div class="hero-wave-bars">
+          <div class="hero-wave-bar-item">
+            <div>$|\alpha|^2 = P(|0\rangle)$</div>
+            <div class="hero-wave-track"><div class="hero-wave-fill" id="hero-bar-0" style="width:50%;"></div></div>
+          </div>
+          <div class="hero-wave-bar-item">
+            <div>$|\beta|^2 = P(|1\rangle)$</div>
+            <div class="hero-wave-track"><div class="hero-wave-fill" id="hero-bar-1" style="width:50%;"></div></div>
+          </div>
+        </div>
+
+        <div class="hero-telemetry">
+          <div id="hero-state-expr" style="color:var(--text-strong);">|ψ⟩ = (0.71)|0⟩ + (0.71)|1⟩</div>
+          <div id="hero-state-probs" style="color:var(--accent);">P(0)=50.0% &middot; P(1)=50.0%</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ── 01 // INTERACTIVE RESEARCH EXPLORER (Split-Screen Stage, Not Static Cards) ── -->
+    <section class="container section-block reveal" aria-label="Interactive research domains">
+      <div class="section-divider">
+        <span class="divider-num">01</span>
+        <div class="divider-line"></div>
+        <span class="divider-label">Interactive Research Explorer</span>
+      </div>
+      <h2>Domains of Investigation &amp; Live Formulations</h2>
+      <p class="lead" style="margin-bottom:1.5rem;">
+        Select any research area on the left to interact directly with its circuit model, interference mechanics, entanglement collapse, or variational landscape.
       </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="./research.html">Research &amp; Publications</a>
-        <a class="btn" href="./lab.html">Interactive Quantum Lab</a>
-        <a class="btn" href="https://github.com/prathamJOAT" target="_blank" rel="noopener noreferrer">GitHub (Quantum)</a>
-        <a class="btn" href="https://github.com/PrathamB001" target="_blank" rel="noopener noreferrer">GitHub (Engineering)</a>
-        <a class="btn" href="https://www.linkedin.com/in/pratham-bhandari-b9b003263/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="mailto:prathambhandari108@gmail.com">prathambhandari108@gmail.com</a>
+
+      <div class="research-explorer">
+        <div class="explorer-tabs" role="tablist" aria-label="Research domains">
+          <button type="button" class="explorer-tab spotlight-surface active" role="tab" aria-selected="true" data-domain="qc">
+            <div class="explorer-tab-head">
+              <span class="explorer-tab-title">Quantum Computing</span>
+              <span class="badge badge-accent">2-Qubit Bus</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Unitary gate composition, statevector synthesis &amp; hardware ansätze.</p>
+          </button>
+
+          <button type="button" class="explorer-tab spotlight-surface" role="tab" aria-selected="false" data-domain="algo">
+            <div class="explorer-tab-head">
+              <span class="explorer-tab-title">Quantum Algorithms</span>
+              <span class="badge badge-violet">Grover O(√N)</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Amplitude amplification, phase kickback, QFT &amp; QPE spectra.</p>
+          </button>
+
+          <button type="button" class="explorer-tab spotlight-surface" role="tab" aria-selected="false" data-domain="qis">
+            <div class="explorer-tab-head">
+              <span class="explorer-tab-title">Quantum Information Science</span>
+              <span class="badge badge-accent">Bell Collapse</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Entanglement correlations, BB84 QKD, Kraus noise &amp; syndrome recovery.</p>
+          </button>
+
+          <button type="button" class="explorer-tab spotlight-surface" role="tab" aria-selected="false" data-domain="qml">
+            <div class="explorer-tab-head">
+              <span class="explorer-tab-title">Quantum Machine Learning</span>
+              <span class="badge badge-violet">⟨Z(θ)⟩ Sweep</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Parameterized circuits, gradient variance scaling &amp; barren plateaus.</p>
+          </button>
+        </div>
+
+        <div class="explorer-stage spotlight-surface" id="explorer-stage" role="tabpanel">
+          <!-- Populated interactively by js/home-interactive.js -->
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Research Interests &amp; Focus</h2>
-      <div class="grid-4">
-        <div class="card">
-          <h4>Quantum Computing</h4>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Gate-model circuits, statevector &amp; density-matrix simulation, and hardware-efficient ansätze.</p>
+    <!-- ── 02 // SCROLL STORYTELLING JOURNEY (Contrasting Band + Sticky Telemetry + Scroll Fill) ── -->
+    <section class="surface-band reveal" aria-label="Academic trajectory from physics to quantum computing">
+      <div class="container">
+        <div class="section-divider">
+          <span class="divider-num">02</span>
+          <div class="divider-line"></div>
+          <span class="divider-label">Scroll Storytelling Trajectory</span>
         </div>
-        <div class="card">
-          <h4>Quantum Algorithms</h4>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Query complexity, amplitude amplification (Grover), phase kickback (Deutsch-Jozsa, QPE), and QFT.</p>
-        </div>
-        <div class="card">
-          <h4>Quantum Information</h4>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Entanglement, teleportation, BB84 QKD, noisy Kraus channels, and bit-flip error-correction codes.</p>
-        </div>
-        <div class="card">
-          <h4>Quantum Machine Learning</h4>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Parameterized quantum circuits, gradient-variance scaling, and hybrid classical-quantum optimization.</p>
+        <h2>From Physics to Engineering to Quantum Computing</h2>
+
+        <div class="story-layout" style="margin-top:1.75rem;">
+          <aside class="story-sticky spotlight-surface">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.4rem;">ACTIVE MILESTONE</div>
+            <div style="display:flex;align-items:baseline;gap:0.75rem;margin-bottom:0.5rem;">
+              <span id="story-active-num" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--accent);">01</span>
+              <h3 id="story-active-title" style="margin:0;font-size:1.25rem;">Early Interest in Physics</h3>
+            </div>
+            <div id="story-active-metric" class="badge badge-accent" style="margin-bottom:0.9rem;">98/100 Physics · Board Exam</div>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
+              Scroll down the timeline on the right to watch the progression from foundational physical laws through electronics hardware and software engineering into quantum computation.
+            </p>
+            <a class="btn btn-sm" href="./about.html">View Full University Transcript Record &rarr;</a>
+          </aside>
+
+          <div class="story-rail" id="story-rail">
+            <div class="story-track-bg" aria-hidden="true"></div>
+            <div class="story-track-fill" id="journey-line-fill" aria-hidden="true"></div>
+
+            <article class="story-step is-active" data-step-num="01" data-step-title="Early Interest in Physics" data-step-metric="98/100 Physics · Science Olympiads">
+              <div class="story-node">01</div>
+              <div class="mono" style="font-size:0.72rem;color:var(--accent);">SCHOOL YEARS &middot; CLASSES 10–12</div>
+              <h3 style="margin-top:0.25rem;">Early Interest in Physics</h3>
+              <p style="font-size:0.89rem;color:var(--text-muted);margin:0;">
+                Scored <strong>98/100</strong> in Physics in board examinations (among the highest-scoring students at school, shared top score) and participated in school Science Olympiads—building early mathematical curiosity before encountering quantum computation.
+              </p>
+            </article>
+
+            <article class="story-step" data-step-num="02" data-step-title="Electronics & Telecom Engineering" data-step-metric="TSEC Mumbai · CGPI 8.20 / 10">
+              <div class="story-node">02</div>
+              <div class="mono" style="font-size:0.72rem;color:var(--accent);">2022 – 2026 &middot; UNIVERSITY OF MUMBAI</div>
+              <h3 style="margin-top:0.25rem;">Electronics &amp; Telecommunication Engineering</h3>
+              <p style="font-size:0.89rem;color:var(--text-muted);margin:0;">
+                Built rigorous grounding at Thadomal Shahani Engineering College (CGPI <code>8.20/10</code>, highest Sem VI SGPI <code>9.27</code>) across engineering math, stochastic signals, DFT/FFT, VLSI, electromagnetics, FPGA, and MSP430 hardware at TI Labs.
+              </p>
+            </article>
+
+            <article class="story-step" data-step-num="03" data-step-title="Computational Exploration" data-step-metric="Leap India · SHAASTRA Top 10 · ML">
+              <div class="story-node">03</div>
+              <div class="mono" style="font-size:0.72rem;color:var(--accent-2);">SOFTWARE &amp; APPLIED ML</div>
+              <h3 style="margin-top:0.25rem;">Computational Exploration</h3>
+              <p style="font-size:0.89rem;color:var(--text-muted);margin:0;">
+                Expanded into Python, machine learning (Stanford ML, YOLOv8, Text-to-SQL), software engineering internship work at Leap India (FastAPI IDP &amp; forecasting pipelines), Top 10 Finalist at IIT Madras SHAASTRA 2026, and an IJRASET applied DL paper.
+              </p>
+            </article>
+
+            <article class="story-step" data-step-num="04" data-step-title="Quantum Computing Research" data-step-metric="NPTEL IIT Madras · Manuscript Near Submission">
+              <div class="story-node">04</div>
+              <div class="mono" style="font-size:0.72rem;color:var(--accent-2);">CURRENT RESEARCH FOCUS</div>
+              <h3 style="margin-top:0.25rem;">Quantum Computing</h3>
+              <p style="font-size:0.89rem;color:var(--text-muted);margin-bottom:0.5rem;">
+                Completed NPTEL Quantum Computing (IIT Madras), actively preparing a supervised quantum computing research manuscript, building Qiskit/PennyLane simulation codebases, and registered for QBronze <span class="badge badge-warn">Upcoming · Dec 12–19, 2026</span>.
+              </p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>From Electronics &amp; Telecommunications to Quantum Computing</h2>
-      <p>
-        My undergraduate training in Electronics and Telecommunication Engineering grounded me in linear systems,
-        complex phasors, Fourier analysis, probability, and digital hardware. Studying quantum information revealed
-        that core mathematical ideas I used in signal processing and communications carry directly into unitary
-        quantum evolution and interference-based algorithms—motivating my move into computational quantum science.
+    <!-- ── 03 // EXPLORABLE EXTC <-> QUANTUM MATHEMATICAL BRIDGE ── -->
+    <section class="container section-block reveal-scale" aria-label="Interactive electronics to quantum mathematical bridge">
+      <div class="section-divider">
+        <span class="divider-num">03</span>
+        <div class="divider-line"></div>
+        <span class="divider-label">Interactive Mathematical Bridge</span>
+      </div>
+      <h2>How Electronics &amp; Signal Math Maps to Quantum Mechanics</h2>
+      <p class="lead" style="margin-bottom:1.35rem;">
+        Classical signal processing and unitary quantum mechanics share mathematical language without being identical physically. Select a bridge mode and vary the parameters below.
       </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Electronics &amp; Telecom Background</th>
-              <th>Quantum Information Analogue</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Complex phasors &amp; signal amplitudes</td>
-              <td>Complex probability amplitudes $(\alpha, \beta \in \mathbb{C})$ with $|\alpha|^2 + |\beta|^2 = 1$</td>
-            </tr>
-            <tr>
-              <td>Discrete Fourier Transform (DFT)</td>
-              <td>Quantum Fourier Transform (QFT) over computational basis states</td>
-            </tr>
-            <tr>
-              <td>Constructive &amp; destructive wave interference</td>
-              <td>Amplitude amplification in Grover's search &amp; phase interference in Deutsch-Jozsa</td>
-            </tr>
-            <tr>
-              <td>Channel noise &amp; Signal-to-Noise Ratio (SNR)</td>
-              <td>Depolarizing / bit-flip / phase-flip channels &amp; quantum error correction</td>
-            </tr>
-            <tr>
-              <td>Linear algebra &amp; orthogonal transforms</td>
-              <td>Unitary operators ($U^\dagger U = I$) and Hermitian observables ($H^\dagger = H$)</td>
-            </tr>
-          </tbody>
-        </table>
+
+      <div class="bridge-workbench spotlight-surface">
+        <div class="tab-bar" role="tablist" aria-label="Mathematical bridge modes">
+          <button type="button" class="tab-btn bridge-mode-btn active" data-mode="phasor">1. Complex Phasor &harr; Qubit Amplitude</button>
+          <button type="button" class="tab-btn bridge-mode-btn" data-mode="dft">2. DFT Basis &harr; Quantum Fourier</button>
+          <button type="button" class="tab-btn bridge-mode-btn" data-mode="interference">3. Wave &harr; Hadamard Interference</button>
+          <button type="button" class="tab-btn bridge-mode-btn" data-mode="unitary">4. Unitary Matrix &harr; Kraus Noise</button>
+        </div>
+        <div id="bridge-workbench-body"></div>
       </div>
     </section>
 
-    <section>
-      <h2>Explore Portfolio Modules</h2>
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge badge-accent">Interactive</span>
-          <h3 style="margin-top:0.5rem;">Quantum Lab &amp; Bloch Sphere</h3>
-          <p style="font-size:0.9rem;color:var(--text-muted);">
-            Build multi-qubit circuits with drag-and-drop gates, step through statevectors, inspect $H|0\rangle$ algebra, and rotate qubits on a 3D Bloch sphere.
-          </p>
-          <a href="./lab.html">Open Quantum Lab &rarr;</a>
+    <!-- ── 04 // EDITORIAL FEATURED RESEARCH + HORIZONTAL REPOSITORY SHOWCASE ── -->
+    <section class="container section-block reveal" aria-label="Research and repository showcases">
+      <div class="section-divider">
+        <span class="divider-num">04</span>
+        <div class="divider-line"></div>
+        <span class="divider-label">Featured Research &amp; Interactive Previews</span>
+      </div>
+      <h2>Research Dossier &amp; Working Codebases</h2>
+
+      <!-- Asymmetric Flagship Spotlight -->
+      <article class="flagship-panel spotlight-surface" style="margin:1.35rem 0 1.65rem;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.75rem;">
+          <span class="badge badge-warn">Flagship Research &middot; Manuscript in Preparation (Near Submission)</span>
+          <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">VERIFIED HONESTY &middot; ZERO FABRICATED RESULTS</span>
         </div>
-        <div class="card">
-          <span class="badge badge-ok">Algorithms</span>
-          <h3 style="margin-top:0.5rem;">Quantum Algorithm Laboratory</h3>
-          <p style="font-size:0.9rem;color:var(--text-muted);">
-            Interactive simulations of Deutsch-Jozsa, Grover's Search, QFT, QPE, and Teleportation, alongside planned VQE and QAOA modules.
-          </p>
-          <a href="./algorithms.html">Explore Algorithms &rarr;</a>
+        <div class="bento-asym" style="align-items:center;">
+          <div>
+            <h3 style="margin-top:0;font-size:1.45rem;">Supervised Quantum Computing Research</h3>
+            <p style="color:var(--text-muted);font-size:0.93rem;">
+              Structured research dossier preserving strict placeholders for final empirical figures until manuscript submission, paired with the modular
+              <code>QuantumExperiments</code> framework comparing PennyLane autodiff vs. Qiskit Aer parameter-shift gradients across noise channels and topologies.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-sm btn-primary" href="./research.html">Open Research Dossier &rarr;</a>
+              <a class="btn btn-sm" href="./implementations.html#quantum-experiments">Inspect Code Architecture</a>
+            </div>
+          </div>
+          <div class="card-subtle">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.4rem;">VARIATIONAL DIAGNOSTIC STRUCTURE</div>
+            <div style="font-size:0.88rem;overflow-x:auto;">
+              $$C(\boldsymbol{\theta}) = \langle 0^{\otimes n} | U^\dagger(\boldsymbol{\theta}) \, \mathcal{O} \, U(\boldsymbol{\theta}) | 0^{\otimes n} \rangle$$
+            </div>
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-top:0.45rem;">
+              Scope: BrickWall &amp; LongRange ansätze &middot; Dual SDKs &middot; Checkpointed CLI
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <span class="badge badge-warn">Noise &amp; QEC</span>
-          <h3 style="margin-top:0.5rem;">Noise &amp; Error Correction</h3>
-          <p style="font-size:0.9rem;color:var(--text-muted);">
-            Compare ideal vs. noisy Kraus density-matrix outcomes under bit-flip, phase-flip, and depolarizing channels, plus the 3-qubit repetition code.
-          </p>
-          <a href="./noise.html">Open Noise Lab &rarr;</a>
-        </div>
-        <div class="card">
-          <span class="badge">Research</span>
-          <h3 style="margin-top:0.5rem;">Research &amp; Publications</h3>
-          <p style="font-size:0.9rem;color:var(--text-muted);">
-            Structured research documentation slot ready for formal paper details, mathematical methodology, reproducible simulations, and PDF download.
-          </p>
-          <a href="./research.html">View Research Page &rarr;</a>
-        </div>
-        <div class="card">
-          <span class="badge">Code &amp; Notebooks</span>
-          <h3 style="margin-top:0.5rem;">Implementations &amp; Experiments</h3>
-          <p style="font-size:0.9rem;color:var(--text-muted);">
-            Reproducible Qiskit and PennyLane repositories: algorithm notebooks, Quantum Battleship, and modular barren-plateau simulation scripts.
-          </p>
-          <a href="./implementations.html">Browse Implementations &rarr;</a>
-        </div>
-        <div class="card">
-          <span class="badge">Reference &amp; Academic</span>
-          <h3 style="margin-top:0.5rem;">Foundations &amp; Academic Record</h3>
-          <p style="font-size:0.9rem;color:var(--text-muted);">
-            12-topic mathematical foundations reference plus University of Mumbai coursework, 8-semester SGPI record, and self-study progression.
-          </p>
-          <a href="./foundations.html">Math Foundations</a> &middot; <a href="./about.html">About</a>
-        </div>
+      </article>
+
+      <!-- Horizontal Scrollable Showcase Track with Live Micro-Simulations -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+        <span class="mono" style="font-size:0.72rem;color:var(--accent);letter-spacing:0.08em;">HORIZONTAL REPOSITORY &amp; LAB TRACK (SCROLL SIDEWAYS)</span>
+        <a class="mono" style="font-size:0.74rem;" href="./implementations.html">View All Dossiers &rarr;</a>
+      </div>
+
+      <div class="project-track">
+        <article class="project-slide spotlight-surface">
+          <div>
+            <span class="badge badge-accent">01 · PennyLane &amp; Qiskit CLI</span>
+            <h3 style="margin-top:0.65rem;">QuantumExperiments</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);">
+              Checkpointed multi-backend CLI evaluating gradient variances across ansätze and Kraus noise models.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-sm btn-primary" href="./implementations.html#quantum-experiments">Architecture</a>
+            <a class="btn btn-sm" href="https://github.com/prathamJOAT" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-slide spotlight-surface">
+          <div>
+            <span class="badge badge-ok">02 · Live Bell Probe</span>
+            <h3 style="margin-top:0.65rem;">Grover, Teleportation &amp; BB84</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);">
+              3-qubit Grover (`93.8%` on `|101⟩` in Qiskit Aer), dynamic teleportation, and BB84 key sifting.
+            </p>
+            <div id="sc-bell-out" class="mono" style="font-size:0.72rem;color:var(--accent);margin-top:0.45rem;">Click Preview to sample 1,000 Bell shots live.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-primary" id="sc-run-bell">Run Bell Sample</button>
+            <a class="btn btn-sm" href="./algorithms.html">Algorithm Lab</a>
+          </div>
+        </article>
+
+        <article class="project-slide spotlight-surface">
+          <div>
+            <span class="badge badge-violet">03 · Streamlit + Qiskit</span>
+            <h3 style="margin-top:0.65rem;">QuantumBattleships</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);">
+              Two-player battleship engine using $H|0\rangle$ placement and Bell $|\Phi^+\rangle$ torpedo shots.
+            </p>
+            <div id="sc-torpedo-out" class="mono" style="font-size:0.72rem;color:var(--accent-2);margin-top:0.45rem;">Click Fire Torpedo for a live 1-shot collapse.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-primary" id="sc-run-torpedo">Fire 1-Shot Torpedo</button>
+            <a class="btn btn-sm" href="./implementations.html#quantum-battleships">Details</a>
+          </div>
+        </article>
+
+        <article class="project-slide spotlight-surface">
+          <div>
+            <span class="badge">04 · Open Systems &amp; Math</span>
+            <h3 style="margin-top:0.65rem;">Noise, QEC &amp; Math Reference</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);">
+              Exact Kraus density-matrix evolution, 3-qubit repetition code recovery, and 12 linear-algebra modules.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-sm btn-primary" href="./noise.html">Noise &amp; QEC</a>
+            <a class="btn btn-sm" href="./foundations.html">Foundations</a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
+
   <script type="module">
     import { initLayout } from './js/theme-nav.js';
+    import {
+      initHeroBlochSandbox,
+      initResearchExplorer,
+      initMathBridge,
+      initShowcasePreview,
+    } from './js/home-interactive.js';
+
     initLayout();
+    initHeroBlochSandbox();
+    initResearchExplorer();
+    initMathBridge();
+    initShowcasePreview();
   </script>
 </body>
 </html>
