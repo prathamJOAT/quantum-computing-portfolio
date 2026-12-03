@@ -50,6 +50,214 @@ function sampleFromProbs(probs, shots = 1024) {
   return counts;
 }
 
+function reducedBlochVector(rho, nQubits) {
+  let r00 = { re: 0, im: 0 };
+  let r01 = { re: 0, im: 0 };
+  let r11 = { re: 0, im: 0 };
+  if (nQubits === 1) {
+    r00 = rho[0][0];
+    r01 = rho[0][1];
+    r11 = rho[1][1];
+  } else {
+    // Partial trace over q1 (second qubit) for 2-qubit density matrix
+    for (let c = 0; c < 2; c++) {
+      r00 = { re: r00.re + rho[c][c].re, im: r00.im + rho[c][c].im };
+      r01 = { re: r01.re + rho[c][2 + c].re, im: r01.im + rho[c][2 + c].im };
+      r11 = { re: r11.re + rho[2 + c][2 + c].re, im: r11.im + rho[2 + c][2 + c].im };
+    }
+  }
+  const rx = 2 * r01.re;
+  const ry = -2 * r01.im;
+  const rz = r00.re - r11.re;
+  return { rx, ry, rz, norm: Math.hypot(rx, ry, rz) };
+}
+
+function drawMixedBlochCanvas(canvas, idealVec, noisyVec, channelType, p) {
+  if (!canvas) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = 250;
+  const h = 230;
+  if (canvas.width !== w * dpr) {
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const cx = w / 2;
+  const cy = h / 2 + 4;
+  const R = 78;
+
+  const project = (vx, vy, vz) => {
+    // Oblique isometric-like 3D projection: x forward-right, y right-back, z up
+    const px = cx + vx * -0.52 * R + vy * 0.85 * R;
+    const py = cy - vz * R + vx * 0.34 * R + vy * 0.14 * R;
+    return [px, py];
+  };
+
+  // Outer pure sphere boundary
+  ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.22)' : 'rgba(241,245,252,0.22)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Equator ellipse
+  ctx.save();
+  ctx.setLineDash([3, 3]);
+  ctx.strokeStyle = isLight ? 'rgba(14,116,144,0.24)' : 'rgba(81,214,246,0.24)';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, R, R * 0.3, 0.12, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Contracted channel ellipsoid preview (radial shrink scales)
+  const sx = channelType === 'bitflip' ? 1 : 1 - 2 * p;
+  const sy = channelType === 'depol' ? 1 - p : 1 - 2 * p;
+  const sz = channelType === 'phaseflip' ? 1 : channelType === 'bitflip' ? 1 - 2 * p : 1 - p;
+  ctx.save();
+  ctx.fillStyle = isLight ? 'rgba(109,40,217,0.08)' : 'rgba(155,140,255,0.09)';
+  ctx.strokeStyle = isLight ? 'rgba(109,40,217,0.35)' : 'rgba(155,140,255,0.42)';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, Math.max(4, Math.abs(sy) * R), Math.max(4, Math.abs(sz) * R), 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Axes labels
+  const [xPx, xPy] = project(1.18, 0, 0);
+  const [yPx, yPy] = project(0, 1.16, 0);
+  const [zPx, zPy] = project(0, 0, 1.15);
+  const [x0, y0] = [cx, cy];
+  ctx.strokeStyle = isLight ? 'rgba(71,85,105,0.35)' : 'rgba(154,173,196,0.32)';
+  ctx.lineWidth = 1;
+  [[xPx, xPy], [yPx, yPy], [zPx, zPy]].forEach(([ax, ay]) => {
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(ax, ay);
+    ctx.stroke();
+  });
+  ctx.font = '600 10px "JetBrains Mono", monospace';
+  ctx.fillStyle = isLight ? '#475569' : '#9aadc4';
+  ctx.fillText('|+⟩ X', xPx - 14, xPy + 10);
+  ctx.fillText('Y', yPx + 3, yPy + 3);
+  ctx.fillText('|0⟩ Z', zPx - 14, zPy - 4);
+
+  // Ideal vector (ghost)
+  if (idealVec.norm > 0.05) {
+    const [ix, iy] = project(idealVec.rx, idealVec.ry, idealVec.rz);
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.45)' : 'rgba(241,245,252,0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(ix, iy);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Noisy vector (cyan arrow + dot)
+  const [nx, ny] = project(noisyVec.rx, noisyVec.ry, noisyVec.rz);
+  const accent = isLight ? '#0369a1' : '#51d6f6';
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(nx, ny);
+  ctx.stroke();
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Origin center dot (maximally mixed I/2)
+  ctx.fillStyle = isLight ? '#6d28d9' : '#9b8cff';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 2.8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.font = '500 9px "JetBrains Mono", monospace';
+  ctx.fillText(`|r|=${noisyVec.norm.toFixed(2)}`, 10, 18);
+  ctx.fillText(`shrink:(${sx.toFixed(2)}, ${sy.toFixed(2)}, ${sz.toFixed(2)})`, 10, h - 10);
+}
+
+function renderQecCircuitSvg(errSel, s0, s1, recoveredSuccess) {
+  const y0 = 24, y1 = 60, y2 = 96, ys0 = 132, ys1 = 166;
+  const errQ0 = errSel === 'q0' || errSel === 'q0q1';
+  const errQ1 = errSel === 'q1' || errSel === 'q0q1';
+  const errQ2 = errSel === 'q2';
+  const recQ0 = s0 === 1 && s1 === 0;
+  const recQ1 = s0 === 1 && s1 === 1;
+  const recQ2 = s0 === 0 && s1 === 1;
+
+  const wire = (y, label, cls = false) => `
+    <text x="6" y="${y + 4}" fill="var(--text-muted)" font-size="10.5">${label}</text>
+    <line x1="68" y1="${y}" x2="625" y2="${y}" stroke="${cls ? 'var(--accent-2)' : 'var(--border-strong)'}" stroke-width="${cls ? '1.3' : '1.4'}" ${cls ? 'stroke-dasharray="4 3"' : ''} />
+  `;
+  const cnot = (cx, yc, yt, col = 'var(--accent)') => `
+    <line x1="${cx}" y1="${yc}" x2="${cx}" y2="${yt}" stroke="${col}" stroke-width="1.5" />
+    <circle cx="${cx}" cy="${yc}" r="4.2" fill="${col}" />
+    <circle cx="${cx}" cy="${yt}" r="8" fill="var(--bg-2)" stroke="${col}" stroke-width="1.5" />
+    <line x1="${cx - 5}" y1="${yt}" x2="${cx + 5}" y2="${yt}" stroke="${col}" stroke-width="1.4" />
+    <line x1="${cx}" y1="${yt - 5}" x2="${cx}" y2="${yt + 5}" stroke="${col}" stroke-width="1.4" />
+  `;
+  const faultGate = (cx, y, active) => active
+    ? `<rect x="${cx - 14}" y="${y - 12}" width="28" height="24" rx="5" fill="rgba(248,113,113,0.18)" stroke="var(--danger)" stroke-width="1.8" />
+       <text x="${cx}" y="${y + 4}" text-anchor="middle" fill="var(--danger)" font-size="11" font-weight="700">X!</text>`
+    : '';
+  const recGate = (cx, y, active, ok) => active
+    ? `<rect x="${cx - 14}" y="${y - 12}" width="28" height="24" rx="5" fill="${ok ? 'rgba(52,211,153,0.18)' : 'rgba(248,113,113,0.18)'}" stroke="${ok ? 'var(--ok)' : 'var(--danger)'}" stroke-width="1.8" />
+       <text x="${cx}" y="${y + 4}" text-anchor="middle" fill="${ok ? 'var(--ok)' : 'var(--danger)'}" font-size="11" font-weight="700">X</text>`
+    : '';
+
+  return `
+    <div style="background:var(--bg-subtle);border:1px solid var(--border-strong);border-radius:10px;padding:0.85rem 1rem;margin:0.85rem 0 1rem;overflow-x:auto;">
+      <svg viewBox="0 0 640 192" style="width:100%;min-width:520px;max-width:640px;height:auto;display:block;font-family:var(--font-mono);" role="img" aria-label="3-Qubit Bit-Flip QEC Circuit">
+        ${wire(y0, 'q0 |ψ⟩')}
+        ${wire(y1, 'q1 |0⟩')}
+        ${wire(y2, 'q2 |0⟩')}
+        ${wire(ys0, 's0 (Z0Z1)', true)}
+        ${wire(ys1, 's1 (Z1Z2)', true)}
+
+        <rect x="84" y="8" width="90" height="104" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="3 2" />
+        <text x="129" y="122" text-anchor="middle" fill="var(--accent)" font-size="9">1. Encode</text>
+        ${cnot(108, y0, y1)}
+        ${cnot(148, y0, y2)}
+
+        <rect x="196" y="8" width="76" height="104" rx="7" fill="rgba(248,113,113,0.06)" stroke="rgba(248,113,113,0.35)" stroke-dasharray="3 2" />
+        <text x="234" y="122" text-anchor="middle" fill="var(--danger)" font-size="9">2. Fault</text>
+        ${faultGate(234, y0, errQ0)}
+        ${faultGate(234, y1, errQ1)}
+        ${faultGate(234, y2, errQ2)}
+        ${errSel === 'none' ? `<text x="234" y="64" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">I ⊗ I ⊗ I</text>` : ''}
+
+        <rect x="294" y="8" width="136" height="174" rx="7" fill="rgba(155,140,255,0.06)" stroke="rgba(155,140,255,0.35)" stroke-dasharray="3 2" />
+        <text x="362" y="189" text-anchor="middle" fill="var(--accent-2)" font-size="9">3. Parity Syndrome (${s0}, ${s1})</text>
+        ${cnot(318, y0, ys0, 'var(--accent-2)')}
+        ${cnot(348, y1, ys0, 'var(--accent-2)')}
+        ${cnot(378, y1, ys1, 'var(--accent-2)')}
+        ${cnot(408, y2, ys1, 'var(--accent-2)')}
+        <rect x="444" y="${ys0 - 11}" width="32" height="22" rx="4" fill="var(--bg-2)" stroke="var(--accent-2)" />
+        <text x="460" y="${ys0 + 4}" text-anchor="middle" fill="var(--accent-2)" font-size="10.5" font-weight="700">s0=${s0}</text>
+        <rect x="444" y="${ys1 - 11}" width="32" height="22" rx="4" fill="var(--bg-2)" stroke="var(--accent-2)" />
+        <text x="460" y="${ys1 + 4}" text-anchor="middle" fill="var(--accent-2)" font-size="10.5" font-weight="700">s1=${s1}</text>
+
+        <rect x="494" y="8" width="70" height="104" rx="7" fill="${recoveredSuccess ? 'rgba(52,211,153,0.07)' : 'rgba(248,113,113,0.07)'}" stroke="${recoveredSuccess ? 'var(--ok)' : 'var(--danger)'}" stroke-dasharray="3 2" />
+        <text x="529" y="122" text-anchor="middle" fill="${recoveredSuccess ? 'var(--ok)' : 'var(--danger)'}" font-size="9">4. Recover</text>
+        ${recGate(529, y0, recQ0, recoveredSuccess)}
+        ${recGate(529, y1, recQ1, recoveredSuccess)}
+        ${recGate(529, y2, recQ2, recoveredSuccess)}
+        ${!recQ0 && !recQ1 && !recQ2 ? `<text x="529" y="64" text-anchor="middle" fill="var(--ok)" font-size="9.5">No X needed</text>` : ''}
+
+        <text x="580" y="64" fill="${recoveredSuccess ? 'var(--ok)' : 'var(--danger)'}" font-size="10.5" font-weight="700">${recoveredSuccess ? 'F = 1.0' : 'Logical X!'}</text>
+      </svg>
+    </div>
+  `;
+}
+
 export function mountNoiseAndQecLab(containerId) {
   const root = document.getElementById(containerId);
   if (!root) return;
@@ -89,14 +297,19 @@ export function mountNoiseAndQecLab(containerId) {
 
       <div id="noise-kraus-doc" class="card-subtle mono" style="font-size:0.8rem;margin-bottom:1rem;"></div>
 
-      <div class="grid-2">
+      <div class="grid-3" style="align-items:start;">
         <div>
-          <h4>Ideal State Distribution &amp; Histogram (1,024 shots)</h4>
+          <h4>Ideal Distribution (1,024 shots)</h4>
           <div id="noise-ideal-bars"></div>
         </div>
         <div>
-          <h4>Noisy State Distribution &amp; Histogram (1,024 shots)</h4>
+          <h4>Noisy Distribution (1,024 shots)</h4>
           <div id="noise-noisy-bars"></div>
+        </div>
+        <div class="card-subtle" style="text-align:center;">
+          <h4 style="margin-top:0;">Reduced Qubit Bloch Contraction</h4>
+          <canvas id="noise-bloch-canvas" style="width:250px;height:230px;max-width:100%;display:block;margin:0 auto;" aria-label="Bloch sphere contraction under Kraus channel"></canvas>
+          <div id="noise-bloch-readout" class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-top:0.35rem;"></div>
         </div>
       </div>
 
@@ -192,6 +405,14 @@ export function mountNoiseAndQecLab(containerId) {
     document.getElementById('noise-ideal-bars').innerHTML = renderSide(pIdeal, sIdeal, '');
     document.getElementById('noise-noisy-bars').innerHTML = renderSide(pNoisy, sNoisy, 'prob-fill-2');
 
+    const idealVec = reducedBlochVector(rhoIdeal, nQ);
+    const noisyVec = reducedBlochVector(rhoNoisy, nQ);
+    drawMixedBlochCanvas(document.getElementById('noise-bloch-canvas'), idealVec, noisyVec, typeSel, p);
+    const readout = document.getElementById('noise-bloch-readout');
+    if (readout) {
+      readout.textContent = `r = (${noisyVec.rx.toFixed(2)}, ${noisyVec.ry.toFixed(2)}, ${noisyVec.rz.toFixed(2)}) | |r| = ${noisyVec.norm.toFixed(3)}`;
+    }
+
     let note = '';
     if (typeSel === 'phaseflip' && stateSel === 'zero') {
       note = 'Notice: A pure phase-flip ($Z$) error leaves $|0\\rangle$ computational-basis probabilities unchanged ($Z|0\\rangle = |0\\rangle$), because $|0\\rangle$ is an eigenstate of $Z$—switch state to $|+\\rangle$ to observe coherence decay in the X-basis.';
@@ -272,8 +493,10 @@ export function mountNoiseAndQecLab(containerId) {
     // 5. Decode back to logical qubit (CNOT 0->2, CNOT 0->1)
     const decoded = applyCNOT(applyCNOT(recovered, 3, 0, 2), 3, 0, 1);
     const decodedOverlap = Math.pow(alpha * decoded[0].re + beta * decoded[4].re, 2);
+    const recoveredSuccess = decodedOverlap > 0.99;
 
     document.getElementById('qec-pipeline').innerHTML = `
+      ${renderQecCircuitSvg(errSel, s0, s1, recoveredSuccess)}
       <div class="grid-2">
         <div class="card-subtle mono" style="font-size:0.78rem;line-height:1.7;">
           <div><strong>1. Logical State:</strong> ${alpha.toFixed(3)}|0⟩ + ${beta.toFixed(3)}|1⟩</div>

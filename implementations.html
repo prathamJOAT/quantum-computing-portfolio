@@ -65,6 +65,35 @@
         </div>
       </div>
 
+      <div style="background:var(--bg-subtle);border:1px solid var(--border-strong);border-radius:10px;padding:0.8rem 1rem;margin-bottom:1.15rem;overflow-x:auto;">
+        <div class="mono" style="font-size:0.7rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.45rem;">Execution Pipeline Architecture</div>
+        <svg viewBox="0 0 680 78" style="width:100%;min-width:520px;max-width:680px;height:auto;display:block;font-family:var(--font-mono);" role="img" aria-label="QuantumExperiments modular architecture pipeline">
+          <defs>
+            <marker id="qe-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)" />
+            </marker>
+          </defs>
+          <rect x="4" y="14" width="132" height="50" rx="7" fill="var(--bg-2)" stroke="var(--border-strong)" />
+          <text x="70" y="36" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">YAML Config</text>
+          <text x="70" y="51" text-anchor="middle" fill="var(--text-muted)" font-size="9">study · n · L · k</text>
+          <line x1="136" y1="39" x2="170" y2="39" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#qe-arr)" />
+
+          <rect x="174" y="14" width="144" height="50" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" />
+          <text x="246" y="36" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="600">Ansatz Registry</text>
+          <text x="246" y="51" text-anchor="middle" fill="var(--text-muted)" font-size="9">BrickWall · LongRange</text>
+          <line x1="318" y1="39" x2="352" y2="39" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#qe-arr)" />
+
+          <rect x="356" y="14" width="148" height="50" rx="7" fill="rgba(155,140,255,0.1)" stroke="var(--accent-2)" />
+          <text x="430" y="36" text-anchor="middle" fill="var(--accent-2)" font-size="10.5" font-weight="600">Dual SDK Backend</text>
+          <text x="430" y="51" text-anchor="middle" fill="var(--text-muted)" font-size="9">PennyLane ↔ Qiskit Aer</text>
+          <line x1="504" y1="39" x2="538" y2="39" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#qe-arr)" />
+
+          <rect x="542" y="14" width="134" height="50" rx="7" fill="var(--bg-2)" stroke="var(--ok)" />
+          <text x="609" y="36" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="600">Detector &amp; CSV</text>
+          <text x="609" y="51" text-anchor="middle" fill="var(--text-muted)" font-size="9">Var[∂C] + Checkpoints</text>
+        </svg>
+      </div>
+
       <div class="grid-2" style="margin-bottom:1rem;">
         <div class="labeled-code" data-label="Module Architecture">
           <pre style="margin:0;">run_experiments.py --study [large_system|architecture|noise|framework]
@@ -105,12 +134,12 @@ python run_experiments.py --study framework --backend qiskit</pre>
       <span class="divider-label">Algorithm &amp; Protocol Implementations</span>
     </div>
 
-    <div class="grid-2 reveal" style="margin-bottom:1.5rem;">
+    <div class="project-track project-track-wide reveal" style="margin-bottom:1.5rem;">
       <!-- Project 2 -->
-      <article class="card card-interactive" id="grover-teleportation-bb84">
+      <article class="card card-interactive project-slide" id="grover-teleportation-bb84">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.65rem;">
           <span class="badge badge-ok">02 &middot; Qiskit 2.3 &amp; AerSimulator</span>
-          <a class="mono" style="font-size:0.75rem;" href="./algorithms.html">Run Live &rarr;</a>
+          <a class="mono" style="font-size:0.75rem;" href="./algorithms.html">Full Lab &rarr;</a>
         </div>
         <h3 style="margin-top:0;">Grover Search, Teleportation &amp; BB84 QKD</h3>
         <p style="font-size:0.88rem;color:var(--text-muted);">
@@ -123,6 +152,10 @@ counts = sim.run(grover_3qubit('101'), shots=1000).result().get_counts()
 # Observed output: {'101': 938, ...} (93.8% target probability)
 # BB84 (n_bits=20): 11 sifted bits across matching Z/X bases</pre>
         </div>
+        <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-primary" id="imp-run-grover">Run Browser Grover |101⟩ (1,000 shots)</button>
+          <span id="imp-grover-out" class="mono" style="font-size:0.76rem;color:var(--accent);"></span>
+        </div>
         <details class="qc-accordion" style="margin-top:0.75rem;">
           <summary>Scope &amp; Limitations</summary>
           <div class="acc-body">
@@ -133,10 +166,10 @@ counts = sim.run(grover_3qubit('101'), shots=1000).result().get_counts()
       </article>
 
       <!-- Project 3 -->
-      <article class="card card-interactive" id="quantum-battleships">
+      <article class="card card-interactive project-slide" id="quantum-battleships">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.65rem;">
           <span class="badge badge-violet">03 &middot; Streamlit + Qiskit Aer</span>
-          <a class="mono" style="font-size:0.75rem;" href="./lab.html">Test Bell Circuit &rarr;</a>
+          <a class="mono" style="font-size:0.75rem;" href="./lab.html">Circuit IDE &rarr;</a>
         </div>
         <h3 style="margin-top:0;">Quantum Battleship Engine (<code>QuantumBattleships</code>)</h3>
         <p style="font-size:0.88rem;color:var(--text-muted);">
@@ -148,6 +181,10 @@ counts = sim.run(grover_3qubit('101'), shots=1000).result().get_counts()
 streamlit run app.py
 # create_ship_superposition(): H|0⟩ 1-shot collapse
 # fire_torpedo(): Bell state |Φ+⟩ entanglement probe</pre>
+        </div>
+        <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="imp-run-torpedo">Fire Bell |Φ+⟩ Torpedo Probe</button>
+          <span id="imp-torpedo-out" class="mono" style="font-size:0.76rem;color:var(--accent-2);"></span>
         </div>
         <details class="qc-accordion" style="margin-top:0.75rem;">
           <summary>Design Scope &amp; Limitations</summary>
@@ -183,7 +220,49 @@ streamlit run app.py
   <footer id="site-footer"></footer>
   <script type="module">
     import { initLayout } from './js/theme-nav.js';
+    import {
+      GATES,
+      createBasisState,
+      applySingleQubitGate,
+      applyCNOT,
+      applyCCX,
+      sampleShots,
+    } from './js/quantum-core.js';
+
     initLayout();
+
+    const groverBtn = document.getElementById('imp-run-grover');
+    if (groverBtn) {
+      groverBtn.addEventListener('click', () => {
+        let s = createBasisState(3, '000');
+        for (let q = 0; q < 3; q++) s = applySingleQubitGate(s, 3, q, GATES.H);
+        for (let iter = 0; iter < 2; iter++) {
+          const idx = 5; // |101⟩
+          s = s.map((z, i) => (i === idx ? { re: -z.re, im: -z.im } : z));
+          for (let q = 0; q < 3; q++) s = applySingleQubitGate(s, 3, q, GATES.H);
+          for (let q = 0; q < 3; q++) s = applySingleQubitGate(s, 3, q, GATES.X);
+          s = applySingleQubitGate(s, 3, 2, GATES.H);
+          s = applyCCX(s, 3, 0, 1, 2);
+          s = applySingleQubitGate(s, 3, 2, GATES.H);
+          for (let q = 0; q < 3; q++) s = applySingleQubitGate(s, 3, q, GATES.X);
+          for (let q = 0; q < 3; q++) s = applySingleQubitGate(s, 3, q, GATES.H);
+        }
+        const counts = sampleShots(s, 1000);
+        document.getElementById('imp-grover-out').textContent = `{'101': ${counts[5]}/1000 (${(counts[5] / 10).toFixed(1)}% hit rate)}`;
+      });
+    }
+
+    const torpedoBtn = document.getElementById('imp-run-torpedo');
+    if (torpedoBtn) {
+      torpedoBtn.addEventListener('click', () => {
+        let s = createBasisState(2, '00');
+        s = applySingleQubitGate(s, 2, 0, GATES.H);
+        s = applyCNOT(s, 2, 0, 1);
+        const counts = sampleShots(s, 1);
+        const outcome = counts[0] === 1 ? '00 (Missed Sector Pair)' : '11 (Entangled Hit!)';
+        document.getElementById('imp-torpedo-out').textContent = `Bell |Φ+⟩ collapse: |${outcome}`;
+      });
+    }
   </script>
 </body>
 </html>

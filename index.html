@@ -17,8 +17,8 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- ── HERO: Two-Column Asymmetric Layout + Interactive Bloch Sandbox ── -->
-    <section class="container hero-split" aria-label="Introduction and interactive Bloch sphere">
+    <!-- ── HERO: Two-Column Asymmetric Layout + Scroll-Linked Interactive Bloch Sandbox ── -->
+    <section class="container hero-split hero-scroll-stage" aria-label="Introduction and interactive Bloch sphere">
       <div>
         <div class="eyebrow">QUANTUM COMPUTING &amp; ENGINEERING</div>
         <h1 class="hero-title">
@@ -27,8 +27,8 @@
         </h1>
         <div class="hero-identity">
           <strong>Pratham Bhandari</strong>
-          <span class="sep">|</span>
-          <span class="muted">Electronics &amp; Telecommunication Engineering &middot; Quantum Computing Research</span>
+          <span class="sep">&middot;</span>
+          <span class="muted">EXTC Engineering &amp; Quantum Information Research</span>
         </div>
         <p class="lead" style="margin-bottom:0;">
           Transitioning from physics and electronics engineering (Thadomal Shahani Engineering College, CGPA
@@ -37,8 +37,8 @@
         </p>
 
         <div class="hero-cta-row">
-          <a class="btn btn-primary" href="./research.html">Explore My Research &rarr;</a>
-          <a class="btn" href="./lab.html">Enter Quantum Lab</a>
+          <a class="btn btn-primary btn-magnetic" href="./research.html">Explore Research &rarr;</a>
+          <a class="btn btn-magnetic" href="./lab.html">Enter Quantum Lab</a>
         </div>
 
         <div class="hero-utility-links">
@@ -52,7 +52,7 @@
         </div>
       </div>
 
-      <aside class="hero-visual-panel spotlight-surface" aria-label="Interactive Bloch sphere and gate simulator">
+      <aside class="hero-visual-panel spotlight-surface border-beam" aria-label="Interactive Bloch sphere and gate simulator">
         <div class="hero-visual-head">
           <span class="mono" style="font-size:0.7rem;color:var(--accent);letter-spacing:0.08em;">DRAG TO ORBIT &middot; REAL QUANTUM-CORE ENGINE</span>
           <span class="badge badge-violet" id="hero-state-badge">Preset |+⟩ = H|0⟩</span>
@@ -98,17 +98,96 @@
       </aside>
     </section>
 
-    <!-- ── 01 // INTERACTIVE RESEARCH EXPLORER (Split-Screen Stage, Not Static Cards) ── -->
-    <section class="container section-block reveal" aria-label="Interactive research domains">
+    <!-- ── 01 // ULTRAHUMAN / RAYCAST BENTO OVERVIEW + INTERACTIVE RESEARCH EXPLORER ── -->
+    <section class="container section-block reveal" aria-label="Bento architecture and research domains">
       <div class="section-divider">
         <span class="divider-num">01</span>
         <div class="divider-line"></div>
-        <span class="divider-label">Interactive Research Explorer</span>
+        <span class="divider-label">Portfolio Architecture &amp; Live Explorer</span>
       </div>
-      <h2>Domains of Investigation &amp; Live Formulations</h2>
+      <h2>Domains of Investigation &amp; Interactive Laboratories</h2>
       <p class="lead" style="margin-bottom:1.5rem;">
-        Select any research area on the left to interact directly with its circuit model, interference mechanics, entanglement collapse, or variational landscape.
+        Every core area of this portfolio pairs mathematical formalism with bespoke interactive modules and reproducible simulation outputs.
       </p>
+
+      <!-- Asymmetric 6-Module Raycast/Ultrahuman Bento Grid -->
+      <div class="bento-matrix" style="margin-bottom:2rem;">
+        <article class="bento-tile bento-span-7 spotlight-surface border-beam">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <span class="badge badge-warn">05 · Featured Research Dossier</span>
+              <span class="mono" style="font-size:0.7rem;color:var(--accent);">τ_BP = 1166.08(nk)⁻¹·³⁵⁴</span>
+            </div>
+            <h3 style="margin-top:0;font-size:1.32rem;">Barren Plateau Onset Characterization</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.85rem;">
+              Joint paper quantifying finite-depth trainability limits across 1D Brick-Wall ($c=1.448$), 2D Grid ($c=0.817$), and All-to-All ($c=0.499$) circuits up to $n=20$.
+            </p>
+          </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+            <span class="mono" style="font-size:0.73rem;color:var(--ok);">71.0% held-out accuracy (&plusmn;1 L) · PL/QK r=1.000</span>
+            <a class="btn btn-sm btn-primary btn-magnetic" href="./research.html">Enter Research Exhibition &rarr;</a>
+          </div>
+        </article>
+
+        <article class="bento-tile bento-span-5 spotlight-surface">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <span class="badge badge-accent">06 · Quantum Lab IDE</span>
+              <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">1–4 QUBITS</span>
+            </div>
+            <h3 style="margin-top:0;">Circuit Builder &amp; 3D Bloch Sphere</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">
+              Drag-and-drop unitary IDE, step-by-step Dirac statevectors, 1,024-shot histograms, and smooth SLERP Bloch animations.
+            </p>
+          </div>
+          <a class="mono" style="font-size:0.78rem;" href="./lab.html">Launch Quantum Lab &rarr;</a>
+        </article>
+
+        <article class="bento-tile bento-span-4 spotlight-surface">
+          <div>
+            <span class="badge badge-accent">01 · Quantum Computing</span>
+            <h3 style="margin-top:0.55rem;">Unitary Synthesis</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Multi-qubit statevector &amp; hardware-efficient ansatz circuit compilation.</p>
+          </div>
+          <div class="bento-art mono" style="font-size:0.74rem;color:var(--accent);">q0: |0⟩─[H]─■─ | q1: |0⟩───⊕─</div>
+        </article>
+
+        <article class="bento-tile bento-span-4 spotlight-surface">
+          <div>
+            <span class="badge badge-violet">02 · Quantum Algorithms</span>
+            <h3 style="margin-top:0.55rem;">Amplitude Speedups</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Deutsch-Jozsa, Grover $O(\sqrt{N})$, QFT, QPE, and Teleportation walkthroughs.</p>
+          </div>
+          <a class="mono" style="font-size:0.76rem;" href="./algorithms.html">Open Algorithm Lab &rarr;</a>
+        </article>
+
+        <article class="bento-tile bento-span-4 spotlight-surface">
+          <div>
+            <span class="badge badge-ok">03 · Quantum Information</span>
+            <h3 style="margin-top:0.55rem;">Noise &amp; Error Recovery</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Kraus operators $\sum E_k \rho E_k^\dagger$, Bloch shrinking, and 3-qubit repetition code.</p>
+          </div>
+          <a class="mono" style="font-size:0.76rem;" href="./noise.html">Simulate Kraus Noise &rarr;</a>
+        </article>
+
+        <article class="bento-tile bento-span-6 spotlight-surface">
+          <div>
+            <span class="badge badge-violet">04 · Quantum Machine Learning</span>
+            <h3 style="margin-top:0.55rem;">Variational Loss &amp; Gradient Scaling</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">Empirical barren-plateau scaling $C(\boldsymbol{\theta}) = \langle 0^{\otimes n}|U^\dagger O_k U|0^{\otimes n}\rangle$ and parameter-shift analysis.</p>
+          </div>
+          <a class="mono" style="font-size:0.76rem;" href="./research.html#inside-the-research">Inspect Equation Explorer &rarr;</a>
+        </article>
+
+        <article class="bento-tile bento-span-6 spotlight-surface">
+          <div>
+            <span class="badge">Foundations &amp; EXTC Record</span>
+            <h3 style="margin-top:0.55rem;">Linear Algebra &amp; University Preparation</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">12 interactive Dirac/density-matrix modules plus 8-semester Mumbai EXTC trajectory (CGPI 8.20/10).</p>
+          </div>
+          <div style="display:flex;gap:1rem;" class="mono"><a style="font-size:0.76rem;" href="./foundations.html">Foundations &rarr;</a><a style="font-size:0.76rem;" href="./about.html">About &rarr;</a></div>
+        </article>
+      </div>
 
       <div class="research-explorer">
         <div class="explorer-tabs" role="tablist" aria-label="Research domains">
@@ -162,17 +241,18 @@
         <h2>From Physics to Engineering to Quantum Computing</h2>
 
         <div class="story-layout" style="margin-top:1.75rem;">
-          <aside class="story-sticky spotlight-surface">
+          <aside class="story-sticky spotlight-surface border-beam">
             <div class="mono" style="font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.4rem;">ACTIVE MILESTONE</div>
             <div style="display:flex;align-items:baseline;gap:0.75rem;margin-bottom:0.5rem;">
               <span id="story-active-num" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--accent);">01</span>
               <h3 id="story-active-title" style="margin:0;font-size:1.25rem;">Early Interest in Physics</h3>
             </div>
-            <div id="story-active-metric" class="badge badge-accent" style="margin-bottom:0.9rem;">98/100 Physics · Board Exam</div>
-            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
-              Scroll down the timeline on the right to watch the progression from foundational physical laws through electronics hardware and software engineering into quantum computation.
+            <div id="story-active-metric" class="badge badge-accent" style="margin-bottom:0.85rem;">98/100 Physics · Board Exam</div>
+            <div id="journey-stage-visual" class="journey-stage-visual" aria-live="polite"></div>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:1rem;">
+              Scroll through the milestones as physical concepts and mathematical tools evolve into quantum computing research.
             </p>
-            <a class="btn btn-sm" href="./about.html">View Full University Transcript Record &rarr;</a>
+            <a class="btn btn-sm btn-magnetic" href="./about.html">View University Academic Record &rarr;</a>
           </aside>
 
           <div class="story-rail" id="story-rail">
@@ -357,6 +437,7 @@
     import {
       initHeroBlochSandbox,
       initResearchExplorer,
+      initStoryVisualStage,
       initMathBridge,
       initShowcasePreview,
     } from './js/home-interactive.js';
@@ -364,6 +445,7 @@
     initLayout();
     initHeroBlochSandbox();
     initResearchExplorer();
+    initStoryVisualStage();
     initMathBridge();
     initShowcasePreview();
   </script>

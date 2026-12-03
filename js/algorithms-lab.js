@@ -47,8 +47,268 @@ function renderEvolution(steps, nQubits) {
   `).join('');
 }
 
-function svgBox(lines) {
-  return `<pre class="mono" style="font-size:0.78rem;line-height:1.45;margin:0.5rem 0;">${lines}</pre>`;
+function circuitSvgWrap(viewW, viewH, inner, caption = '') {
+  return `
+    <div style="background:var(--bg-subtle);border:1px solid var(--border-strong);border-radius:10px;padding:0.85rem 1rem;margin:0.75rem 0 1rem;overflow-x:auto;">
+      <svg viewBox="0 0 ${viewW} ${viewH}" style="width:100%;min-width:480px;max-width:${viewW}px;height:auto;display:block;font-family:var(--font-mono);" role="img" aria-label="${caption || 'Quantum circuit schematic'}">
+        ${inner}
+      </svg>
+      ${caption ? `<div class="mono" style="font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;">${caption}</div>` : ''}
+    </div>
+  `;
+}
+
+function wireLine(x1, x2, y, label, classical = false) {
+  const dash = classical ? 'stroke-dasharray="4 3"' : '';
+  return `
+    <text x="6" y="${y + 4}" fill="var(--text-muted)" font-size="11">${label}</text>
+    <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${classical ? 'var(--accent-2)' : 'var(--border-strong)'}" stroke-width="${classical ? '1.8' : '1.4'}" ${dash} />
+    ${classical ? `<line x1="${x1}" y1="${y + 3}" x2="${x2}" y2="${y + 3}" stroke="var(--accent-2)" stroke-width="1.2" ${dash} />` : ''}
+  `;
+}
+
+function gateNode(cx, cy, label, accent = 'var(--accent)', w = 32, active = false) {
+  const stroke = active ? accent : 'var(--border-strong)';
+  const fill = active ? 'var(--accent-soft)' : 'var(--bg-2)';
+  return `
+    <rect x="${cx - w / 2}" y="${cy - 13}" width="${w}" height="26" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${active ? '1.8' : '1.2'}" />
+    <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="${active ? accent : 'var(--text)'}" font-size="11" font-weight="600">${label}</text>
+  `;
+}
+
+function meterNode(cx, cy) {
+  return `
+    <rect x="${cx - 14}" y="${cy - 13}" width="28" height="26" rx="5" fill="var(--bg-2)" stroke="var(--accent-2)" stroke-width="1.2" />
+    <path d="M ${cx - 8} ${cy + 5} A 8 8 0 0 1 ${cx + 8} ${cy + 5}" fill="none" stroke="var(--accent-2)" stroke-width="1.3" />
+    <line x1="${cx}" y1="${cy + 6}" x2="${cx + 6}" y2="${cy - 5}" stroke="var(--accent-2)" stroke-width="1.3" />
+  `;
+}
+
+function cnotNode(cx, yCtrl, yTgt, color = 'var(--accent)') {
+  return `
+    <line x1="${cx}" y1="${yCtrl}" x2="${cx}" y2="${yTgt}" stroke="${color}" stroke-width="1.6" />
+    <circle cx="${cx}" cy="${yCtrl}" r="4.5" fill="${color}" />
+    <circle cx="${cx}" cy="${yTgt}" r="9" fill="var(--bg-2)" stroke="${color}" stroke-width="1.6" />
+    <line x1="${cx - 6}" y1="${yTgt}" x2="${cx + 6}" y2="${yTgt}" stroke="${color}" stroke-width="1.5" />
+    <line x1="${cx}" y1="${yTgt - 6}" x2="${cx}" y2="${yTgt + 6}" stroke="${color}" stroke-width="1.5" />
+  `;
+}
+
+function renderDJCircuitSvg(oracle) {
+  const y0 = 26, y1 = 68, y2 = 110;
+  let oracleSvg = '';
+  if (oracle === 'const0') {
+    oracleSvg = `<rect x="196" y="14" width="96" height="110" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="4 3" />
+      <text x="244" y="65" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600">U_f : f(x)=0</text>
+      <text x="244" y="81" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">(Identity)</text>`;
+  } else if (oracle === 'const1') {
+    oracleSvg = `<rect x="196" y="14" width="96" height="110" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="4 3" />
+      ${gateNode(244, y2, 'X', 'var(--accent)', 32, true)}
+      <text x="244" y="34" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600">U_f : f(x)=1</text>`;
+  } else if (oracle === 'bal0') {
+    oracleSvg = `<rect x="196" y="14" width="96" height="110" rx="7" fill="rgba(155,140,255,0.08)" stroke="var(--accent-2)" stroke-dasharray="4 3" />
+      ${cnotNode(244, y0, y2, 'var(--accent-2)')}
+      <text x="244" y="135" text-anchor="middle" fill="var(--accent-2)" font-size="9.5">CNOT(q0→q2)</text>`;
+  } else {
+    oracleSvg = `<rect x="196" y="14" width="96" height="110" rx="7" fill="rgba(155,140,255,0.08)" stroke="var(--accent-2)" stroke-dasharray="4 3" />
+      ${cnotNode(226, y0, y2, 'var(--accent-2)')}
+      ${cnotNode(262, y1, y2, 'var(--accent)')}
+      <text x="244" y="135" text-anchor="middle" fill="var(--accent-2)" font-size="9.5">f(x)=x0⊕x1</text>`;
+  }
+  const inner = `
+    ${wireLine(74, 495, y0, 'q0 (x0)')}
+    ${wireLine(74, 495, y1, 'q1 (x1)')}
+    ${wireLine(74, 495, y2, 'q2 (anc)')}
+    ${gateNode(104, y2, 'X')}
+    ${gateNode(152, y0, 'H', 'var(--accent)', 30, true)}
+    ${gateNode(152, y1, 'H', 'var(--accent)', 30, true)}
+    ${gateNode(152, y2, 'H', 'var(--accent)', 30, true)}
+    ${oracleSvg}
+    ${gateNode(344, y0, 'H', 'var(--accent)', 30, true)}
+    ${gateNode(344, y1, 'H', 'var(--accent)', 30, true)}
+    ${meterNode(412, y0)}
+    ${meterNode(412, y1)}
+    <text x="444" y="${y0 + 4}" fill="var(--text-muted)" font-size="10">m0</text>
+    <text x="444" y="${y1 + 4}" fill="var(--text-muted)" font-size="10">m1</text>
+  `;
+  return circuitSvgWrap(520, 144, inner, `Deutsch-Jozsa Circuit — Active Oracle: ${oracle}`);
+}
+
+function renderGroverCircuitSvg(target, iters) {
+  const y0 = 26, y1 = 68, y2 = 110;
+  const inner = `
+    ${wireLine(64, 595, y0, 'q0')}
+    ${wireLine(64, 595, y1, 'q1')}
+    ${wireLine(64, 595, y2, 'q2')}
+    ${gateNode(94, y0, 'H', 'var(--accent)', 28, true)}
+    ${gateNode(94, y1, 'H', 'var(--accent)', 28, true)}
+    ${gateNode(94, y2, 'H', 'var(--accent)', 28, true)}
+    <rect x="130" y="10" width="92" height="114" rx="8" fill="rgba(155,140,255,0.09)" stroke="var(--accent-2)" />
+    <text x="176" y="56" text-anchor="middle" fill="var(--accent-2)" font-size="11" font-weight="600">Oracle O</text>
+    <text x="176" y="72" text-anchor="middle" fill="var(--text)" font-size="10">|${target}⟩ → -|${target}⟩</text>
+    <text x="176" y="92" text-anchor="middle" fill="var(--text-muted)" font-size="9">Phase Flip</text>
+    <rect x="236" y="10" width="248" height="114" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" />
+    <text x="360" y="120" text-anchor="middle" fill="var(--accent)" font-size="9.5">Diffusion D = 2|s⟩⟨s| - I  (×${iters} iter${iters === 1 ? '' : 's'})</text>
+    ${gateNode(258, y0, 'H', 'var(--accent)', 24)}
+    ${gateNode(258, y1, 'H', 'var(--accent)', 24)}
+    ${gateNode(258, y2, 'H', 'var(--accent)', 24)}
+    ${gateNode(294, y0, 'X', 'var(--accent)', 24)}
+    ${gateNode(294, y1, 'X', 'var(--accent)', 24)}
+    ${gateNode(294, y2, 'X', 'var(--accent)', 24)}
+    ${gateNode(328, y2, 'H', 'var(--accent)', 22)}
+    <line x1="360" y1="${y0}" x2="360" y2="${y2}" stroke="var(--accent)" stroke-width="1.6" />
+    <circle cx="360" cy="${y0}" r="4.5" fill="var(--accent)" />
+    <circle cx="360" cy="${y1}" r="4.5" fill="var(--accent)" />
+    <circle cx="360" cy="${y2}" r="8.5" fill="var(--bg-2)" stroke="var(--accent)" stroke-width="1.6" />
+    <line x1="354" y1="${y2}" x2="366" y2="${y2}" stroke="var(--accent)" stroke-width="1.4" />
+    <line x1="360" y1="${y2 - 6}" x2="360" y2="${y2 + 6}" stroke="var(--accent)" stroke-width="1.4" />
+    ${gateNode(392, y2, 'H', 'var(--accent)', 22)}
+    ${gateNode(426, y0, 'X', 'var(--accent)', 24)}
+    ${gateNode(426, y1, 'X', 'var(--accent)', 24)}
+    ${gateNode(426, y2, 'X', 'var(--accent)', 24)}
+    ${gateNode(462, y0, 'H', 'var(--accent)', 24)}
+    ${gateNode(462, y1, 'H', 'var(--accent)', 24)}
+    ${gateNode(462, y2, 'H', 'var(--accent)', 24)}
+    ${meterNode(526, y0)}
+    ${meterNode(526, y1)}
+    ${meterNode(526, y2)}
+  `;
+  return circuitSvgWrap(600, 140, inner, `Grover 3-Qubit Circuit — Target |${target}⟩, Iterations k = ${iters}`);
+}
+
+function renderGroverGeometrySvg(stepState, targetStr, stepLabel) {
+  const idx = parseInt(targetStr, 2);
+  const wAmp = stepState[idx].re;
+  let sPrimeSq = 0;
+  for (let i = 0; i < stepState.length; i++) {
+    if (i !== idx) sPrimeSq += stepState[i].re * stepState[i].re + stepState[i].im * stepState[i].im;
+  }
+  // Signed projection onto |s'> (sum of non-target real amps / sqrt(N-1))
+  let sPrimeDot = 0;
+  for (let i = 0; i < stepState.length; i++) {
+    if (i !== idx) sPrimeDot += stepState[i].re;
+  }
+  const sPrimeAmp = sPrimeDot / Math.sqrt(7);
+
+  const cx = 64, cy = 118, R = 88;
+  const vx = cx + sPrimeAmp * R;
+  const vy = cy - wAmp * R;
+  const initX = cx + Math.sqrt(7 / 8) * R;
+  const initY = cy - Math.sqrt(1 / 8) * R;
+  const angleDeg = (Math.atan2(wAmp, sPrimeAmp) * 180) / Math.PI;
+  const probTarget = (wAmp * wAmp + stepState[idx].im * stepState[idx].im) * 100;
+
+  return `
+    <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:0.75rem;">
+      <div class="mono" style="font-size:0.72rem;color:var(--accent);margin-bottom:0.35rem;">2D SUBSPACE GEOMETRY {|s'⟩, |${targetStr}⟩}</div>
+      <svg viewBox="0 0 280 234" style="width:100%;max-width:280px;height:auto;display:block;font-family:var(--font-mono);" role="img" aria-label="Grover 2D geometric rotation vector">
+        <defs>
+          <marker id="gr-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+        </defs>
+        <path d="M ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${cx + R} ${cy} A ${R} ${R} 0 0 1 ${cx} ${cy + R}" fill="none" stroke="var(--border-strong)" stroke-dasharray="3 3" />
+        <line x1="${cx}" y1="${cy - R - 10}" x2="${cx}" y2="${cy + R + 10}" stroke="var(--text-muted)" stroke-width="1" />
+        <line x1="${cx - 16}" y1="${cy}" x2="${cx + R + 22}" y2="${cy}" stroke="var(--text-muted)" stroke-width="1" />
+        <text x="${cx + 6}" y="${cy - R}" fill="var(--accent-2)" font-size="10">+|${targetStr}⟩</text>
+        <text x="${cx + 6}" y="${cy + R + 8}" fill="var(--text-muted)" font-size="9.5">-|${targetStr}⟩</text>
+        <text x="${cx + R + 6}" y="${cy + 12}" fill="var(--text-muted)" font-size="10">|s'⟩</text>
+        <line x1="${cx}" y1="${cy}" x2="${initX.toFixed(1)}" y2="${initY.toFixed(1)}" stroke="rgba(154,173,196,0.45)" stroke-width="1.3" stroke-dasharray="4 3" />
+        <text x="${(initX + 6).toFixed(1)}" y="${(initY + 3).toFixed(1)}" fill="var(--text-muted)" font-size="9">|s⟩ (θ₀=20.7°)</text>
+        <line x1="${vx.toFixed(1)}" y1="${cy}" x2="${vx.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="rgba(81,214,246,0.28)" stroke-dasharray="2 2" />
+        <line x1="${cx}" y1="${cy}" x2="${vx.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#gr-arr)" />
+        <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4" fill="var(--accent)" />
+        <text x="148" y="22" fill="var(--text)" font-size="10">Angle θ: ${angleDeg.toFixed(1)}°</text>
+        <text x="148" y="36" fill="var(--accent-2)" font-size="10">⟨w|ψ⟩: ${wAmp.toFixed(3)}</text>
+        <text x="148" y="50" fill="var(--accent)" font-size="10">P(w): ${probTarget.toFixed(1)}%</text>
+      </svg>
+      <div class="mono" style="font-size:0.71rem;color:var(--text-muted);">${stepLabel}</div>
+    </div>
+  `;
+}
+
+function renderQFTCircuitSvg(verifiedInverse) {
+  const y0 = 26, y1 = 68, y2 = 110;
+  const inner = `
+    ${wireLine(64, 540, y0, 'q0 (MSB)')}
+    ${wireLine(64, 540, y1, 'q1')}
+    ${wireLine(64, 540, y2, 'q2 (LSB)')}
+    ${gateNode(102, y0, 'H', 'var(--accent)', 28, true)}
+    <line x1="146" y1="${y0}" x2="146" y2="${y1}" stroke="var(--accent-2)" stroke-width="1.5" />
+    ${gateNode(146, y0, 'R2', 'var(--accent-2)', 30, true)}
+    <circle cx="146" cy="${y1}" r="4.5" fill="var(--accent-2)" />
+    <line x1="194" y1="${y0}" x2="194" y2="${y2}" stroke="var(--accent-2)" stroke-width="1.5" />
+    ${gateNode(194, y0, 'R3', 'var(--accent-2)', 30, true)}
+    <circle cx="194" cy="${y2}" r="4.5" fill="var(--accent-2)" />
+    ${gateNode(252, y1, 'H', 'var(--accent)', 28, true)}
+    <line x1="296" y1="${y1}" x2="296" y2="${y2}" stroke="var(--accent-2)" stroke-width="1.5" />
+    ${gateNode(296, y1, 'R2', 'var(--accent-2)', 30, true)}
+    <circle cx="296" cy="${y2}" r="4.5" fill="var(--accent-2)" />
+    ${gateNode(352, y2, 'H', 'var(--accent)', 28, true)}
+    <line x1="414" y1="${y0}" x2="414" y2="${y2}" stroke="var(--accent)" stroke-width="1.6" />
+    <text x="414" y="${y0 + 4}" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="700">×</text>
+    <text x="414" y="${y2 + 4}" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="700">×</text>
+    ${verifiedInverse ? `<rect x="444" y="14" width="76" height="106" rx="7" fill="rgba(52,211,153,0.12)" stroke="var(--ok)" /><text x="482" y="65" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="600">QFT†</text><text x="482" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="9">Recovered</text>` : ''}
+  `;
+  return circuitSvgWrap(550, 136, inner, '3-Qubit Quantum Fourier Transform: Hadamard + Controlled Phase Rotations + Bit-Reversal SWAP');
+}
+
+function renderQPECircuitSvg(phi) {
+  const y0 = 26, y1 = 68, y2 = 110;
+  const inner = `
+    ${wireLine(72, 560, y0, 'q0 (MSB)')}
+    ${wireLine(72, 560, y1, 'q1 (LSB)')}
+    ${wireLine(72, 560, y2, 'q2 |u⟩')}
+    ${gateNode(104, y0, 'H', 'var(--accent)', 28, true)}
+    ${gateNode(104, y1, 'H', 'var(--accent)', 28, true)}
+    ${gateNode(104, y2, 'X', 'var(--text-muted)', 28)}
+    <line x1="154" y1="${y1}" x2="154" y2="${y2}" stroke="var(--accent-2)" stroke-width="1.5" />
+    <circle cx="154" cy="${y1}" r="4.5" fill="var(--accent-2)" />
+    ${gateNode(154, y2, 'U^1', 'var(--accent-2)', 34, true)}
+    <line x1="208" y1="${y0}" x2="208" y2="${y2}" stroke="var(--accent-2)" stroke-width="1.5" />
+    <circle cx="208" cy="${y0}" r="4.5" fill="var(--accent-2)" />
+    ${gateNode(208, y2, 'U^2', 'var(--accent-2)', 34, true)}
+    <line x1="264" y1="${y0}" x2="264" y2="${y1}" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="264" y="${y0 + 4}" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="700">×</text>
+    <text x="264" y="${y1 + 4}" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="700">×</text>
+    <rect x="288" y="10" width="154" height="72" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="4 3" />
+    <text x="365" y="95" text-anchor="middle" fill="var(--accent)" font-size="9">2-Qubit Inverse QFT†</text>
+    ${gateNode(312, y1, 'H', 'var(--accent)', 26)}
+    <line x1="358" y1="${y1}" x2="358" y2="${y0}" stroke="var(--accent-2)" stroke-width="1.4" />
+    <circle cx="358" cy="${y1}" r="4" fill="var(--accent-2)" />
+    ${gateNode(358, y0, 'CR2†', 'var(--accent-2)', 40)}
+    ${gateNode(412, y0, 'H', 'var(--accent)', 26)}
+    ${meterNode(490, y0)}
+    ${meterNode(490, y1)}
+    <text x="514" y="${y0 + 4}" fill="var(--text-muted)" font-size="9.5">k0</text>
+    <text x="514" y="${y1 + 4}" fill="var(--text-muted)" font-size="9.5">k1</text>
+  `;
+  return circuitSvgWrap(570, 138, inner, `Quantum Phase Estimation Circuit — Eigenphase φ = ${phi.toFixed(2)}`);
+}
+
+function renderTeleportCircuitSvg(m0 = 0, m1 = 0) {
+  const y0 = 26, y1 = 68, y2 = 112;
+  const inner = `
+    ${wireLine(72, 310, y0, 'q0 (|ψ⟩)')}
+    ${wireLine(310, 560, y0, '', true)}
+    ${wireLine(72, 310, y1, 'q1 (Alice)')}
+    ${wireLine(310, 560, y1, '', true)}
+    ${wireLine(72, 560, y2, 'q2 (Bob)')}
+    <rect x="92" y="54" width="90" height="70" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="4 3" />
+    <text x="137" y="135" text-anchor="middle" fill="var(--accent)" font-size="9">Bell Pair (q1,q2)</text>
+    ${gateNode(114, y1, 'H', 'var(--accent)', 26, true)}
+    ${cnotNode(156, y1, y2, 'var(--accent)')}
+    ${cnotNode(212, y0, y1, 'var(--accent-2)')}
+    ${gateNode(254, y0, 'H', 'var(--accent-2)', 26, true)}
+    ${meterNode(304, y0)}
+    ${meterNode(304, y1)}
+    <line x1="398" y1="${y1}" x2="398" y2="${y2}" stroke="var(--accent-2)" stroke-width="1.4" stroke-dasharray="3 2" />
+    <line x1="464" y1="${y0}" x2="464" y2="${y2}" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 2" />
+    ${gateNode(398, y2, `X^${m1}`, 'var(--accent-2)', 38, m1 === 1)}
+    ${gateNode(464, y2, `Z^${m0}`, 'var(--accent)', 38, m0 === 1)}
+    <text x="506" y="${y2 + 4}" fill="var(--ok)" font-size="10" font-weight="600">|ψ⟩</text>
+  `;
+  return circuitSvgWrap(570, 144, inner, `Teleportation Protocol — Classical bits (m0=${m0}, m1=${m1}) trigger Bob's ${m1 ? 'X ' : ''}${m0 ? 'Z' : (m1 ? '' : 'I')} recovery`);
 }
 
 export function mountAlgorithmsLab(containerId) {
@@ -132,12 +392,7 @@ export function mountAlgorithmsLab(containerId) {
         </div>
 
         <h3 style="margin-top:1.1rem;">3. Interactive Simulation &amp; Circuit Diagram</h3>
-        ${svgBox(
-`q0 (x0): ─[H]─────■─────[H]─[M]─
-                  │
-q1 (x1): ─[H]─────┼─────[H]─[M]─   (for balanced f(x)=x0: CNOT q0→q2)
-                  │
-q2 (anc):─[X]─[H]─⊕─────────────`)}
+        <div id="dj-circuit-svg">${renderDJCircuitSvg('bal0')}</div>
 
         <div class="controls-row">
           <div class="control-group">
@@ -194,6 +449,7 @@ q2 (anc):─[X]─[H]─⊕─────────────`)}
       const shots = sampleShots(s, 1024);
       const regCounts = [0, 1, 2, 3].map((idx) => shots[idx * 2] + shots[idx * 2 + 1]);
 
+      document.getElementById('dj-circuit-svg').innerHTML = renderDJCircuitSvg(oracle);
       document.getElementById('dj-steps').innerHTML = renderEvolution(steps, 3);
       document.getElementById('dj-probs').innerHTML = `
         <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:0.35rem;">EXACT REGISTER PROBABILITIES</div>
@@ -232,10 +488,7 @@ q2 (anc):─[X]─[H]─⊕─────────────`)}
         </div>
 
         <h3 style="margin-top:1.1rem;">3. Interactive Simulation &amp; Circuit Diagram</h3>
-        ${svgBox(
-`q0: ─[H]─┤ Oracle |w⟩ ├─[H]─[X]───■───[X]─[H]─[M]─   (repeat k iterations)
-q1: ─[H]─┤   (phase   ├─[H]─[X]───■───[X]─[H]─[M]─
-q2: ─[H]─┤   flip)    ├─[H]─[X]─[H]─⊕─[H]─[X]─[H]─[M]─`)}
+        <div id="gr-circuit-svg">${renderGroverCircuitSvg('101', 2)}</div>
 
         <div class="controls-row">
           <div class="control-group">
@@ -258,6 +511,24 @@ q2: ─[H]─┤   flip)    ├─[H]─[X]─[H]─⊕─[H]─[X]─[H]─[M]�
             </select>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="gr-run" style="margin-top:1.1rem;">Resample 1,024 Shots</button>
+        </div>
+
+        <div id="gr-walkthrough" class="algo-walkthrough">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+            <span class="mono" style="font-size:0.74rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;">Horizontal Step-by-Step Amplification Walkthrough</span>
+            <div style="display:flex;gap:0.35rem;">
+              <button type="button" class="btn btn-sm" id="gr-prev-step">&larr; Prev</button>
+              <button type="button" class="btn btn-sm" id="gr-next-step">Next &rarr;</button>
+            </div>
+          </div>
+          <div id="gr-step-strip" class="algo-step-strip"></div>
+          <div class="grid-2" style="align-items:start;">
+            <div id="gr-geom-panel"></div>
+            <div>
+              <div class="mono" style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.35rem;">STEP AMPLITUDE PROBABILITIES</div>
+              <div id="gr-step-probs"></div>
+            </div>
+          </div>
         </div>
 
         <div class="grid-2">
@@ -296,28 +567,59 @@ q2: ─[H]─┤   flip)    ├─[H]─[X]─[H]─⊕─[H]─[X]─[H]─[M]�
       s = applySingleQubitGate(s, 3, 0, GATES.H);
       s = applySingleQubitGate(s, 3, 1, GATES.H);
       s = applySingleQubitGate(s, 3, 2, GATES.H);
-      return s;
+      // Remove unphysical global phase -1 so matrix equals exact D = 2|s><s| - I
+      return s.map((z) => ({ re: -z.re, im: -z.im }));
+    }
+
+    let activeStepIdx = 0;
+    let lastSteps = [];
+    let lastTarget = '101';
+
+    function renderGroverWalkthroughStep() {
+      if (!lastSteps.length) return;
+      if (activeStepIdx >= lastSteps.length) activeStepIdx = lastSteps.length - 1;
+      if (activeStepIdx < 0) activeStepIdx = 0;
+
+      const strip = document.getElementById('gr-step-strip');
+      strip.innerHTML = lastSteps.map((st, idx) => `
+        <button type="button" class="algo-step-pill ${idx === activeStepIdx ? 'active' : ''}" data-gr-step="${idx}">${st.short}</button>
+      `).join('');
+      strip.querySelectorAll('.algo-step-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStepIdx = Number(btn.dataset.grStep);
+          renderGroverWalkthroughStep();
+        });
+      });
+
+      const cur = lastSteps[activeStepIdx];
+      document.getElementById('gr-geom-panel').innerHTML = renderGroverGeometrySvg(cur.state, lastTarget, cur.label);
+      document.getElementById('gr-step-probs').innerHTML = renderProbBars(measureProbabilities(cur.state), 3);
     }
 
     function runGrover() {
       const target = document.getElementById('gr-target').value;
       const iters = Number(document.getElementById('gr-iters').value);
+      lastTarget = target;
       const steps = [];
       let s = createBasisState(3, '000');
       s = applySingleQubitGate(s, 3, 0, GATES.H);
       s = applySingleQubitGate(s, 3, 1, GATES.H);
       s = applySingleQubitGate(s, 3, 2, GATES.H);
-      steps.push({ label: 'Initial uniform |s⟩ = H⊗3|000⟩', state: s });
+      steps.push({ short: '0 Init |s⟩', label: 'Initial uniform |s⟩ = H⊗3|000⟩', state: s });
 
       for (let k = 1; k <= iters; k++) {
         s = applyTargetPhaseOracle(s, target);
-        steps.push({ label: `Iteration ${k}a: Oracle flips |${target}⟩`, state: s });
+        steps.push({ short: `${k}a Oracle`, label: `Iteration ${k}a: Oracle flips |${target}⟩`, state: s });
         s = applyDiffusion3(s);
-        steps.push({ label: `Iteration ${k}b: Diffusion D`, state: s });
+        steps.push({ short: `${k}b Diffusion`, label: `Iteration ${k}b: Diffusion D`, state: s });
       }
+      lastSteps = steps;
+      activeStepIdx = steps.length - 1;
 
       const probs = measureProbabilities(s);
       const shots = sampleShots(s, 1024);
+      document.getElementById('gr-circuit-svg').innerHTML = renderGroverCircuitSvg(target, iters);
+      renderGroverWalkthroughStep();
       document.getElementById('gr-steps').innerHTML = renderEvolution(steps, 3);
       document.getElementById('gr-probs').innerHTML = `
         <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:0.35rem;">EXACT PROBABILITIES (Target |${target}⟩: ${(probs[parseInt(target, 2)] * 100).toFixed(1)}%)</div>
@@ -326,6 +628,13 @@ q2: ─[H]─┤   flip)    ├─[H]─[X]─[H]─⊕─[H]─[X]─[H]─[M]�
         ${renderProbBars(shots.map((c) => c / 1024), 3, 'prob-fill-2')}
       `;
     }
+
+    document.getElementById('gr-prev-step').addEventListener('click', () => {
+      if (activeStepIdx > 0) { activeStepIdx -= 1; renderGroverWalkthroughStep(); }
+    });
+    document.getElementById('gr-next-step').addEventListener('click', () => {
+      if (activeStepIdx < lastSteps.length - 1) { activeStepIdx += 1; renderGroverWalkthroughStep(); }
+    });
 
     document.getElementById('gr-target').addEventListener('change', runGrover);
     document.getElementById('gr-iters').addEventListener('change', runGrover);
@@ -353,12 +662,7 @@ q2: ─[H]─┤   flip)    ├─[H]─[X]─[H]─⊕─[H]─[X]─[H]─[M]�
         </div>
 
         <h3 style="margin-top:1.1rem;">3. Interactive Circuit &amp; Complex Phase Evolution</h3>
-        ${svgBox(
-`q0: ─[H]─[R2]─[R3]──────────────────×─
-          │    │                    │
-q1: ──────●────┼────[H]─[R2]────────┼─
-               │         │          │
-q2: ───────────●─────────●────[H]───×─`)}
+        <div id="qft-circuit-svg">${renderQFTCircuitSvg(false)}</div>
 
         <div class="controls-row">
           <div class="control-group">
@@ -414,6 +718,7 @@ q2: ───────────●─────────●───�
       }
 
       const probs = measureProbabilities(s);
+      document.getElementById('qft-circuit-svg').innerHTML = renderQFTCircuitSvg(verifyInverse);
       document.getElementById('qft-steps').innerHTML = renderEvolution(steps, 3);
       document.getElementById('qft-probs').innerHTML = `
         ${renderProbBars(probs, 3)}
@@ -448,12 +753,7 @@ q2: ───────────●─────────●───�
         </div>
 
         <h3 style="margin-top:1.1rem;">3. Interactive QPE Circuit ($U|1\\rangle = e^{2\\pi i \\varphi}|1\\rangle$)</h3>
-        ${svgBox(
-`q0 (MSB): ─[H]────────■──────────×───────[CR2†]─[H]─[M]─
-                      │          │         │
-q1 (LSB): ─[H]───■────┼──────────×─[H]─────●────────[M]─
-                 │    │
-q2 (|1⟩): ─[X]──[U]──[U^2]──────────────────────────────`)}
+        <div id="qpe-circuit-svg">${renderQPECircuitSvg(0.25)}</div>
 
         <div class="controls-row">
           <div class="control-group">
@@ -506,6 +806,7 @@ q2 (|1⟩): ─[X]──[U]──[U^2]──────────────
 
       const fullProbs = measureProbabilities(s);
       const regProbs = [0, 1, 2, 3].map((idx) => fullProbs[idx * 2] + fullProbs[idx * 2 + 1]);
+      document.getElementById('qpe-circuit-svg').innerHTML = renderQPECircuitSvg(phi);
       document.getElementById('qpe-steps').innerHTML = renderEvolution(steps, 3);
       document.getElementById('qpe-probs').innerHTML = `
         <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:0.35rem;">ESTIMATED BINARY PHASE (k/4)</div>
@@ -543,12 +844,7 @@ q2 (|1⟩): ─[X]──[U]──[U^2]──────────────
         </div>
 
         <h3 style="margin-top:1.1rem;">3. Interactive Teleportation Run</h3>
-        ${svgBox(
-`q0 (|ψ⟩): ──────■─[H]─[M0]──────────────────  (classical m0)
-                │          ║
-q1 (Alice):─[H]─┼──■──[M1]─╫───────────────   (classical m1)
-            │   │  │       ║    ║
-q2 (Bob): ──⊕───┴──┼───────╨─[X^m1]─[Z^m0]─  (recovers |ψ⟩)`)}
+        <div id="tp-circuit-svg">${renderTeleportCircuitSvg(0, 0)}</div>
 
         <div class="controls-row">
           <div class="control-group">
@@ -610,6 +906,7 @@ q2 (Bob): ──⊕───┴──┼───────╨─[X^m1]─[Z^m
       const overlap = cAdd(cMul(cConj(target1[0]), bob0), cMul(cConj(target1[1]), bob1));
       const fidelity = cAbs2(overlap);
 
+      document.getElementById('tp-circuit-svg').innerHTML = renderTeleportCircuitSvg(m0.outcome, m1.outcome);
       document.getElementById('tp-output').innerHTML = `
         <div class="grid-2">
           <div>

@@ -87,7 +87,7 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ── Subtle Architectural Coordinate Grid & Atmospheric Depth ── */
+/* ── Round 4: Ultrahuman / Linear / Raycast Premium Motion & Bento System ── */
 .qc-backdrop {
   position: fixed;
   inset: 0;
@@ -110,19 +110,21 @@ body {
 }
 
 .qc-backdrop::before {
-  width: 680px;
-  height: 680px;
-  top: -220px;
+  width: 740px;
+  height: 740px;
+  top: -240px;
   right: -180px;
-  background: radial-gradient(circle, rgba(81, 214, 246, 0.11) 0%, rgba(81, 214, 246, 0.04) 36%, transparent 70%);
+  background: radial-gradient(circle, rgba(81, 214, 246, 0.13) 0%, rgba(81, 214, 246, 0.045) 38%, transparent 70%);
+  transform: translate3d(calc(var(--mx, 0) * -22px), calc(var(--my, 0) * -16px + var(--scroll-p, 0) * 140px), 0);
 }
 
 .qc-backdrop::after {
-  width: 620px;
-  height: 620px;
-  bottom: 4%;
-  left: -200px;
-  background: radial-gradient(circle, rgba(155, 140, 255, 0.09) 0%, rgba(155, 140, 255, 0.03) 38%, transparent 70%);
+  width: 680px;
+  height: 680px;
+  bottom: 0;
+  left: -210px;
+  background: radial-gradient(circle, rgba(155, 140, 255, 0.11) 0%, rgba(155, 140, 255, 0.035) 38%, transparent 70%);
+  transform: translate3d(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * 16px - var(--scroll-p, 0) * 120px), 0);
 }
 
 [data-theme="light"] .qc-backdrop::before {
@@ -2091,6 +2093,12 @@ details.qc-accordion .acc-body {
   box-shadow: var(--shadow-md);
 }
 
+@media (min-width: 780px) {
+  .project-track-wide > .project-slide {
+    flex: 1 1 420px;
+  }
+}
+
 @media (max-width: 420px) {
   .project-slide {
     flex: 0 0 88vw;
@@ -2344,6 +2352,173 @@ details.qc-accordion .acc-body {
 
 @media (max-width: 480px) {
   .pipeline-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Animated gradient sheen border on hero & flagship panels */
+.border-beam {
+  position: relative;
+}
+
+.border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(115deg, rgba(81, 214, 246, 0.45), rgba(155, 140, 255, 0.25) 45%, rgba(81, 214, 246, 0.08) 75%, rgba(155, 140, 255, 0.45));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Magnetic button smoothing */
+.btn-magnetic {
+  will-change: transform;
+}
+
+/* Premium Asymmetric Ultrahuman / Raycast Bento Matrix (6 distinct modules) */
+.bento-matrix {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-6 { grid-column: span 6; }
+.bento-span-4 { grid-column: span 4; }
+.bento-span-8 { grid-column: span 8; }
+
+.bento-tile {
+  background: linear-gradient(155deg, rgba(16, 27, 43, 0.94), rgba(11, 20, 34, 0.96));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+[data-theme="light"] .bento-tile {
+  background: linear-gradient(155deg, #FFFFFF, #F2F7FD);
+}
+
+.bento-tile:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.bento-art {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+}
+
+@media (max-width: 960px) {
+  .bento-span-7, .bento-span-5, .bento-span-8, .bento-span-4 { grid-column: span 12; }
+  .bento-span-6 { grid-column: span 6; }
+}
+
+@media (max-width: 680px) {
+  .bento-span-6 { grid-column: span 12; }
+  .bento-tile { padding: 1.15rem; }
+}
+
+/* Scroll-linked hero transition wrapper */
+.hero-scroll-stage {
+  will-change: transform, opacity;
+  transition: transform 0.1s linear, opacity 0.1s linear;
+}
+
+/* Journey sticky visual stage canvas/SVG */
+.journey-stage-visual {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  margin-bottom: 1rem;
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Research scroll progress pill bar (sticky sub-index) */
+.research-nav-rail {
+  position: sticky;
+  top: 64px;
+  z-index: 90;
+  background: rgba(8, 14, 24, 0.92);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+}
+
+[data-theme="light"] .research-nav-rail {
+  background: rgba(245, 248, 252, 0.94);
+}
+
+.research-nav-links {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.research-nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  white-space: nowrap;
+  padding: 0.28rem 0.6rem;
+  border-radius: 5px;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.research-nav-links a.active,
+.research-nav-links a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(81, 214, 246, 0.28);
+}
+
+/* Horizontal Algorithm Walkthrough (Round 4 Part 8) */
+.algo-walkthrough {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  margin: 1rem 0 1.35rem;
+}
+
+.algo-step-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.algo-step-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.62rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.algo-step-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* ── Footer ── */

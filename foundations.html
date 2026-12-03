@@ -36,181 +36,192 @@
       </div>
     </section>
 
-    <div class="grid-2" id="mf-grid">
-      <article class="card mf-topic" data-cat="spaces">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 01 · COMPLEX
-          ANALYSIS</div>
-        <h3 style="margin-top:0;">Complex Numbers &amp; Conjugates</h3>
-        <p><strong>Definition:</strong> $z = a + bi \in \mathbb{C}$, conjugate $z^* = a - bi$, modulus squared $|z|^2 =
-          z^* z = a^2 + b^2$.</p>
-        <p><strong>Intuition &amp; Worked Example:</strong> Probability amplitudes carry both magnitude and phase ($z =
-          r e^{i\phi}$). For $z = \frac{1+i}{2}$, $z^* = \frac{1-i}{2}$ and $|z|^2 = \frac{1}{4} + \frac{1}{4} =
-          \frac{1}{2}$.</p>
-        <p><strong>QC Application:</strong> Interference between paths occurs because complex phases cancel ($e^{i\pi} +
-          1 = 0$) before squaring moduli.</p>
-        <div class="card-subtle">
-          <div class="controls-row" style="margin-bottom:0.4rem;">
-            <label class="mono" style="font-size:0.76rem;">a: <input id="mf-a" type="number" step="0.1" value="0.6"
-                style="width:72px;" /></label>
-            <label class="mono" style="font-size:0.76rem;">b: <input id="mf-b" type="number" step="0.1" value="0.8"
-                style="width:72px;" /></label>
-          </div>
-          <div id="mf-complex-out" class="mono" style="font-size:0.78rem;color:var(--accent);"></div>
+    <div id="mf-grid">
+      <!-- Band 01: Spaces & Geometry -->
+      <section class="mf-band" data-band="spaces">
+        <div class="section-divider">
+          <span class="divider-num">01</span>
+          <div class="divider-line"></div>
+          <span class="divider-label">Spaces &amp; Complex Geometry</span>
         </div>
-      </article>
+        <div class="bento-matrix">
+          <article class="card mf-topic bento-span-7" data-cat="spaces">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 01 · COMPLEX ANALYSIS</div>
+            <h3 style="margin-top:0;">Complex Numbers, Conjugates &amp; Argand Phasor</h3>
+            <p><strong>Definition:</strong> $z = a + bi \in \mathbb{C}$, conjugate $z^* = a - bi$, modulus squared $|z|^2 = z^* z = a^2 + b^2$.</p>
+            <p><strong>QC Application:</strong> Interference between paths occurs because complex phases cancel ($e^{i\pi} + 1 = 0$) before squaring moduli.</p>
+            <div class="grid-2" style="align-items:center;gap:0.9rem;">
+              <div class="card-subtle">
+                <div class="controls-row" style="margin-bottom:0.4rem;">
+                  <label class="mono" style="font-size:0.76rem;">a: <input id="mf-a" type="number" step="0.1" value="0.6" style="width:72px;" /></label>
+                  <label class="mono" style="font-size:0.76rem;">b: <input id="mf-b" type="number" step="0.1" value="0.8" style="width:72px;" /></label>
+                </div>
+                <div id="mf-complex-out" class="mono" style="font-size:0.78rem;color:var(--accent);"></div>
+                <details class="qc-accordion" style="margin-top:0.55rem;">
+                  <summary><span>Worked Example (Euler Polar Form)</span></summary>
+                  <div class="acc-body">For $z = \frac{1+i}{2}$, $z^* = \frac{1-i}{2}$ and $|z|^2 = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}$ with phase $\phi = \pi/4$.</div>
+                </details>
+              </div>
+              <div style="text-align:center;background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;padding:0.5rem;">
+                <canvas id="mf-argand-canvas" style="width:200px;height:145px;max-width:100%;display:block;margin:0 auto;" aria-label="Argand complex plane vector diagram"></canvas>
+              </div>
+            </div>
+          </article>
 
-      <article class="card mf-topic" data-cat="spaces">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 02 · HILBERT SPACES
+          <article class="card mf-topic bento-span-5" data-cat="spaces">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 02 · HILBERT SPACES</div>
+            <h3 style="margin-top:0;">Linear Algebra &amp; Vector Spaces</h3>
+            <p><strong>Definition:</strong> An $n$-qubit register lives in the $2^n$-dimensional Hilbert space $\mathcal{H} = (\mathbb{C}^2)^{\otimes n}$ closed under linear combinations $\sum_k c_k |v_k\rangle$.</p>
+            <p><strong>QC Application:</strong> Superposition and linearity of quantum gates follow directly from vector-space structure.</p>
+            <details class="qc-accordion">
+              <summary><span>Worked Basis Expansion ($\mathbb{C}^2$)</span></summary>
+              <div class="acc-body">Basis vectors $\{|0\rangle, |1\rangle\}$ span $\mathbb{C}^2$; any single qubit is $\alpha|0\rangle + \beta|1\rangle$ with $|\alpha|^2+|\beta|^2=1$.</div>
+            </details>
+          </article>
+
+          <article class="card mf-topic bento-span-5" data-cat="spaces">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 03 · LINEAR MAPS</div>
+            <h3 style="margin-top:0;">Vectors &amp; Matrices</h3>
+            <p><strong>Definition:</strong> Column vectors $|v\rangle \in \mathbb{C}^d$ represent states; $d\times d$ complex matrices $A$ act linearly via $A|v\rangle$.</p>
+            <p><strong>QC Application:</strong> Multi-gate circuits compose via matrix multiplication $U_2 U_1 |\psi\rangle$.</p>
+            <details class="qc-accordion">
+              <summary><span>Worked Pauli-$X$ Matrix Action</span></summary>
+              <div class="acc-body">$X|0\rangle = \begin{pmatrix}0 &amp; 1\\ 1 &amp; 0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix} = \begin{pmatrix}0\\1\end{pmatrix} = |1\rangle$.</div>
+            </details>
+          </article>
+
+          <article class="card mf-topic bento-span-7" data-cat="spaces">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 04 · GEOMETRY &amp; OVERLAP</div>
+            <h3 style="margin-top:0;">Inner &amp; Outer Products</h3>
+            <p><strong>Definition:</strong> Inner product $\langle \phi | \psi \rangle = \sum_i \phi_i^* \psi_i \in \mathbb{C}$; outer product $|\psi\rangle\langle \phi| \in \mathbb{C}^{d\times d}$.</p>
+            <svg viewBox="0 0 420 76" style="width:100%;max-width:420px;height:auto;display:block;margin:0.5rem 0;font-family:var(--font-mono);" role="img" aria-label="Inner overlap versus Outer projector schematic">
+              <rect x="2" y="4" width="194" height="66" rx="7" fill="var(--bg-subtle)" stroke="var(--accent)" stroke-opacity="0.4" />
+              <text x="14" y="24" fill="var(--accent)" font-size="10" font-weight="600">INNER ⟨φ|ψ⟩ → Scalar ∈ ℂ</text>
+              <text x="14" y="43" fill="var(--text-muted)" font-size="9.5">⟨+|−⟩ = ½(1 − 1) = 0</text>
+              <text x="14" y="58" fill="var(--text-muted)" font-size="9">Measures state overlap &amp; fidelity</text>
+              <rect x="218" y="4" width="198" height="66" rx="7" fill="var(--bg-subtle)" stroke="var(--accent-2)" stroke-opacity="0.4" />
+              <text x="230" y="24" fill="var(--accent-2)" font-size="10" font-weight="600">OUTER |0⟩⟨0| → Matrix ∈ ℂ^{d×d}</text>
+              <text x="230" y="43" fill="var(--text-muted)" font-size="9.5">P₀ = [[1, 0], [0, 0]]</text>
+              <text x="230" y="58" fill="var(--text-muted)" font-size="9">Builds measurement projectors &amp; ρ</text>
+            </svg>
+          </article>
         </div>
-        <h3 style="margin-top:0;">Linear Algebra &amp; Vector Spaces</h3>
-        <p><strong>Definition:</strong> An $n$-qubit register lives in the $2^n$-dimensional Hilbert space $\mathcal{H}
-          = (\mathbb{C}^2)^{\otimes n}$ closed under linear combinations $\sum_k c_k |v_k\rangle$.</p>
-        <p><strong>Intuition &amp; Worked Example:</strong> Basis vectors $\{|0\rangle, |1\rangle\}$ span
-          $\mathbb{C}^2$; any qubit is a normalized linear combination $\alpha|0\rangle + \beta|1\rangle$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Superposition and linearity of quantum gates follow
-          directly from vector-space structure.</p>
-      </article>
+      </section>
 
-      <article class="card mf-topic" data-cat="spaces">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 03 · LINEAR MAPS
+      <!-- Band 02: Operators & Spectra -->
+      <section class="mf-band" data-band="operators" style="margin-top:2.25rem;">
+        <div class="section-divider">
+          <span class="divider-num">02</span>
+          <div class="divider-line"></div>
+          <span class="divider-label">Operators, Spectra &amp; Composite Registers</span>
         </div>
-        <h3 style="margin-top:0;">Vectors &amp; Matrices</h3>
-        <p><strong>Definition:</strong> Column vectors $|v\rangle \in \mathbb{C}^d$ represent states; $d\times d$
-          complex matrices $A$ act linearly via $A|v\rangle$.</p>
-        <p><strong>Worked Example:</strong> $X|0\rangle = \begin{pmatrix}0 &amp; 1\\ 1 &amp;
-          0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix} = \begin{pmatrix}0\\1\end{pmatrix} = |1\rangle$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Multi-gate circuits compose via matrix
-          multiplication $U_2 U_1 |\psi\rangle$.</p>
-      </article>
+        <div class="bento-matrix">
+          <article class="card mf-topic bento-span-6" data-cat="operators">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 05 · SYMMETRIES &amp; GATES</div>
+            <h3 style="margin-top:0;">Hermitian &amp; Unitary Matrices</h3>
+            <p><strong>Definition:</strong> Hermitian: $H^\dagger = H$ (real eigenvalues). Unitary: $U^\dagger U = U U^\dagger = I$ (norm-preserving, reversible).</p>
+            <p style="margin-bottom:0.6rem;"><strong>QC Application:</strong> Closed-system quantum gates are unitary; observables and Hamiltonians are Hermitian.</p>
+            <details class="qc-accordion">
+              <summary><span>Worked Hadamard Check ($H^\dagger=H,\ H^2=I$)</span></summary>
+              <div class="acc-body">$H = \frac{1}{\sqrt{2}}\begin{pmatrix}1 &amp; 1\\ 1 &amp; -1\end{pmatrix}$ is both Hermitian and involutory unitary ($H^2=I$).</div>
+            </details>
+          </article>
 
-      <article class="card mf-topic" data-cat="spaces">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 04 · GEOMETRY &amp;
-          OVERLAP</div>
-        <h3 style="margin-top:0;">Inner &amp; Outer Products</h3>
-        <p><strong>Definition:</strong> Inner product $\langle \phi | \psi \rangle = \sum_i \phi_i^* \psi_i \in
-          \mathbb{C}$; outer product $|\psi\rangle\langle \phi| \in \mathbb{C}^{d\times d}$.</p>
-        <p><strong>Worked Example:</strong> $\langle + | - \rangle = \frac{1}{2}(1 - 1) = 0$ (orthogonal);
-          $|0\rangle\langle 0| = \begin{pmatrix}1 &amp; 0\\ 0 &amp; 0\end{pmatrix}$ (projector).</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Inner products measure state overlap/fidelity;
-          outer products form measurement projectors and density operators.</p>
-      </article>
+          <article class="card mf-topic bento-span-6" data-cat="operators">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 06 · SPECTRAL DECOMPOSITION</div>
+            <h3 style="margin-top:0;">Eigenvalues &amp; Eigenvectors</h3>
+            <p><strong>Definition:</strong> $A|v\rangle = \lambda|v\rangle$. Hermitian $H = \sum_k \lambda_k |v_k\rangle\langle v_k|$ with $\lambda_k \in \mathbb{R}$; unitaries satisfy $\lambda_k = e^{i\theta_k}$.</p>
+            <p style="margin-bottom:0.6rem;"><strong>QC Application:</strong> <a href="./algorithms.html">Quantum Phase Estimation (QPE)</a> extracts eigenphases $\varphi$ of $U|u\rangle = e^{2\pi i \varphi}|u\rangle$.</p>
+            <details class="qc-accordion">
+              <summary><span>Worked Pauli-$Z$ Eigenbasis Example</span></summary>
+              <div class="acc-body">$Z|0\rangle = +1|0\rangle$ and $Z|1\rangle = -1|1\rangle$, whereas $Z|+\rangle = |-\rangle \neq \lambda|+\rangle$.</div>
+            </details>
+          </article>
 
-      <article class="card mf-topic" data-cat="operators">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 05 · SYMMETRIES
-          &amp; GATES</div>
-        <h3 style="margin-top:0;">Hermitian &amp; Unitary Matrices</h3>
-        <p><strong>Definition:</strong> Hermitian: $H^\dagger = H$ (real eigenvalues). Unitary: $U^\dagger U = U
-          U^\dagger = I$ (norm-preserving, reversible).</p>
-        <p><strong>Worked Example:</strong> $H = \frac{1}{\sqrt{2}}\begin{pmatrix}1 &amp; 1\\ 1 &amp; -1\end{pmatrix}$
-          satisfies $H^\dagger = H$ and $H^2 = I$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> All closed-system quantum gates are unitary; all
-          physical observables and Hamiltonians are Hermitian.</p>
-      </article>
+          <article class="card mf-topic bento-span-7" data-cat="operators">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 07 · COMPOSITE REGISTERS</div>
+            <h3 style="margin-top:0;">Tensor Products ($\otimes$)</h3>
+            <p><strong>Definition:</strong> For $|a\rangle, |b\rangle \in \mathbb{C}^2$, $|a\rangle \otimes |b\rangle = (a_0 b_0, a_0 b_1, a_1 b_0, a_1 b_1)^T \in \mathbb{C}^4$.</p>
+            <p><strong>QC Application:</strong> Joint $n$-qubit spaces grow as $2^n$; entangled states like $\frac{|00\rangle+|11\rangle}{\sqrt{2}}$ cannot factor as $|a\rangle \otimes |b\rangle$.</p>
+            <div class="card-subtle">
+              <div class="controls-row" style="margin-bottom:0.4rem;">
+                <select id="mf-q0">
+                  <option value="0">|0⟩</option>
+                  <option value="1">|1⟩</option>
+                  <option value="+">|+⟩</option>
+                </select>
+                <span class="mono">&otimes;</span>
+                <select id="mf-q1">
+                  <option value="0">|0⟩</option>
+                  <option value="1" selected>|1⟩</option>
+                  <option value="+">|+⟩</option>
+                </select>
+              </div>
+              <div id="mf-tensor-out" class="mono" style="font-size:0.78rem;color:var(--accent);"></div>
+            </div>
+          </article>
 
-      <article class="card mf-topic" data-cat="operators">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 06 · SPECTRAL
-          DECOMPOSITION</div>
-        <h3 style="margin-top:0;">Eigenvalues &amp; Eigenvectors</h3>
-        <p><strong>Definition:</strong> $A|v\rangle = \lambda|v\rangle$. Spectral theorem: Hermitian $H = \sum_k
-          \lambda_k |v_k\rangle\langle v_k|$ with real $\lambda_k$; unitaries have $\lambda_k = e^{i\theta_k}$.</p>
-        <p><strong>Worked Example:</strong> $Z|+\rangle \neq \lambda|+\rangle$, whereas $Z|0\rangle = +1|0\rangle$ and
-          $Z|1\rangle = -1|1\rangle$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Quantum Phase Estimation (QPE) extracts eigenphases
-          $\varphi$ of $U|u\rangle = e^{2\pi i \varphi}|u\rangle$.</p>
-      </article>
-
-      <article class="card mf-topic" data-cat="operators">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 07 · COMPOSITE
-          REGISTERS</div>
-        <h3 style="margin-top:0;">Tensor Products ($\otimes$)</h3>
-        <p><strong>Definition:</strong> For $|a\rangle \in \mathbb{C}^2, |b\rangle \in \mathbb{C}^2$, $|a\rangle \otimes
-          |b\rangle = (a_0 b_0, a_0 b_1, a_1 b_0, a_1 b_1)^T \in \mathbb{C}^4$.</p>
-        <p><strong>QC Application:</strong> Joint $n$-qubit spaces grow as $2^n$; entangled states like
-          $\frac{|00\rangle+|11\rangle}{\sqrt{2}}$ cannot be factored as $|a\rangle \otimes |b\rangle$.</p>
-        <div class="card-subtle">
-          <div class="controls-row" style="margin-bottom:0.4rem;">
-            <select id="mf-q0">
-              <option value="0">|0⟩</option>
-              <option value="1">|1⟩</option>
-              <option value="+">|+⟩</option>
-            </select>
-            <span class="mono">&otimes;</span>
-            <select id="mf-q1">
-              <option value="0">|0⟩</option>
-              <option value="1" selected>|1⟩</option>
-              <option value="+">|+⟩</option>
-            </select>
-          </div>
-          <div id="mf-tensor-out" class="mono" style="font-size:0.78rem;color:var(--accent);"></div>
+          <article class="card mf-topic bento-span-5" data-cat="operators">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 08 · FORMALISM</div>
+            <h3 style="margin-top:0;">Dirac Notation</h3>
+            <p><strong>Definition:</strong> Ket $|\psi\rangle$ = column vector; Bra $\langle\psi| = (|\psi\rangle)^\dagger$ = conjugate transpose row vector.</p>
+            <p style="margin-bottom:0.6rem;"><strong>QC Application:</strong> Basis-independent syntax for variational cost objectives $\langle 0^n | U^\dagger O U | 0^n \rangle$.</p>
+            <details class="qc-accordion">
+              <summary><span>Worked Pauli-$Z$ Expectation</span></summary>
+              <div class="acc-body">For $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$, $\langle \psi | Z | \psi \rangle = |\alpha|^2 - |\beta|^2$.</div>
+            </details>
+          </article>
         </div>
-      </article>
+      </section>
 
-      <article class="card mf-topic" data-cat="operators">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 08 · FORMALISM
+      <!-- Band 03: States & Density Matrices -->
+      <section class="mf-band" data-band="states" style="margin-top:2.25rem;">
+        <div class="section-divider">
+          <span class="divider-num">03</span>
+          <div class="divider-line"></div>
+          <span class="divider-label">States, Born Rule &amp; Open Quantum Systems</span>
         </div>
-        <h3 style="margin-top:0;">Dirac Notation</h3>
-        <p><strong>Definition:</strong> Ket $|\psi\rangle$ = column vector; Bra $\langle\psi| = (|\psi\rangle)^\dagger$
-          = conjugate transpose row vector.</p>
-        <p><strong>Worked Example:</strong> Expectation value $\langle \psi | Z | \psi \rangle = |\alpha|^2 -
-          |\beta|^2$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Compact basis-independent notation for circuits,
-          operators, and cost functions.</p>
-      </article>
+        <div class="bento-matrix">
+          <article class="card mf-topic bento-span-6" data-cat="states">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 09 · NORMALIZATION &amp; PHASE</div>
+            <h3 style="margin-top:0;">Quantum States &amp; Amplitudes</h3>
+            <p><strong>Definition:</strong> Unit vector $|\psi\rangle = \sum_{x \in \{0,1\}^n} \alpha_x |x\rangle$ normalized by $\sum_x |\alpha_x|^2 = 1$.</p>
+            <p style="margin-bottom:0;"><strong>Worked Insight:</strong> Global phase $e^{i\gamma}|\psi\rangle$ is unobservable, whereas relative phase in $|0\rangle + e^{i\phi}|1\rangle$ shifts Bloch azimuth $\phi$ and drives phase kickback.</p>
+          </article>
 
-      <article class="card mf-topic" data-cat="states">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 09 · NORMALIZATION
-          &amp; PHASE</div>
-        <h3 style="margin-top:0;">Quantum States &amp; Amplitudes</h3>
-        <p><strong>Definition:</strong> Unit vector $|\psi\rangle = \sum_{x \in \{0,1\}^n} \alpha_x |x\rangle$
-          normalized by $\sum_x |\alpha_x|^2 = 1$.</p>
-        <p><strong>Worked Example:</strong> Global phase $e^{i\gamma}|\psi\rangle$ is unobservable, whereas relative
-          phase in $|0\rangle + e^{i\phi}|1\rangle$ shifts the Bloch azimuth $\phi$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Phase kickback encodes oracle answers into relative
-          phases.</p>
-      </article>
+          <article class="card mf-topic bento-span-6" data-cat="states">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 10 · PROBABILITY</div>
+            <h3 style="margin-top:0;">Born Rule</h3>
+            <p><strong>Definition:</strong> Measuring $|\psi\rangle$ in orthonormal basis $\{|x\rangle\}$ yields outcome $x$ with probability $P(x) = |\langle x | \psi \rangle|^2 = |\alpha_x|^2$.</p>
+            <p style="margin-bottom:0;"><strong>Worked Example:</strong> For $\frac{\sqrt{3}}{2}|0\rangle + \frac{1}{2}|1\rangle$, $P(0) = 75\%$ and $P(1) = 25\%$ across finite shot sampling.</p>
+          </article>
 
-      <article class="card mf-topic" data-cat="states">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 10 · PROBABILITY
+          <article class="card mf-topic bento-span-5" data-cat="states">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 11 · PROJECTIVE COLLAPSE</div>
+            <h3 style="margin-top:0;">Quantum Measurement</h3>
+            <p><strong>Definition:</strong> Projective measurement with projectors $P_m = |m\rangle\langle m|$ yields $m$ with probability $\langle \psi | P_m | \psi \rangle$ and collapses to $\frac{P_m|\psi\rangle}{\sqrt{P(m)}}$.</p>
+            <details class="qc-accordion">
+              <summary><span>Worked Bell Pair Projection</span></summary>
+              <div class="acc-body">Measuring $q_0$ of $|\Phi^+\rangle = \frac{|00\rangle+|11\rangle}{\sqrt{2}}$ and getting $0$ collapses $q_1$ instantaneously to $|0\rangle$.</div>
+            </details>
+          </article>
+
+          <article class="card mf-topic bento-span-7" data-cat="states">
+            <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 12 · OPEN QUANTUM SYSTEMS</div>
+            <h3 style="margin-top:0;">Density Matrices ($\rho$)</h3>
+            <p><strong>Definition:</strong> Statistical ensemble $\rho = \sum_i p_i |\psi_i\rangle\langle \psi_i|$ with $\rho \succeq 0,\ \mathrm{Tr}(\rho) = 1$. Pure iff $\mathrm{Tr}(\rho^2) = 1$.</p>
+            <p><strong>QC Application:</strong> Essential for Kraus channels in the <a href="./noise.html">Noise &amp; QEC Lab</a> and subsystem entropy $S(\rho_A) = -\mathrm{Tr}(\rho_A \log_2 \rho_A)$.</p>
+            <div class="card-subtle">
+              <div class="controls-row" style="margin-bottom:0.4rem;">
+                <label class="mono" style="font-size:0.76rem;">Mix weight p (|0⟩ vs |1⟩): <span id="mf-mix-v">0.00</span>
+                  <input id="mf-mix" type="range" min="0" max="0.5" step="0.05" value="0" />
+                </label>
+              </div>
+              <div id="mf-rho-out" class="mono" style="font-size:0.78rem;color:var(--accent);"></div>
+            </div>
+          </article>
         </div>
-        <h3 style="margin-top:0;">Born Rule</h3>
-        <p><strong>Definition:</strong> Measuring $|\psi\rangle$ in orthonormal basis $\{|x\rangle\}$ yields outcome $x$
-          with probability $P(x) = |\langle x | \psi \rangle|^2 = |\alpha_x|^2$.</p>
-        <p><strong>Worked Example:</strong> For $\frac{\sqrt{3}}{2}|0\rangle + \frac{1}{2}|1\rangle$, $P(0) = 3/4 =
-          75\%$ and $P(1) = 1/4 = 25\%$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Governs shot-sampling distributions and finite-shot
-          estimator variance.</p>
-      </article>
-
-      <article class="card mf-topic" data-cat="states">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent);margin-bottom:0.35rem;">TOPIC 11 · PROJECTIVE
-          COLLAPSE</div>
-        <h3 style="margin-top:0;">Quantum Measurement</h3>
-        <p><strong>Definition:</strong> Projective measurement with projectors $P_m = |m\rangle\langle m|$ yields
-          outcome $m$ with probability $\langle \psi | P_m | \psi \rangle$ and collapses the state to
-          $\frac{P_m|\psi\rangle}{\sqrt{P(m)}}$.</p>
-        <p><strong>Worked Example:</strong> Measuring $q_0$ of $|\Phi^+\rangle = \frac{|00\rangle+|11\rangle}{\sqrt{2}}$
-          and obtaining $0$ collapses $q_1$ instantaneously to $|0\rangle$.</p>
-        <p style="margin-bottom:0;"><strong>QC Application:</strong> Enables quantum teleportation and QEC syndrome
-          extraction.</p>
-      </article>
-
-      <article class="card mf-topic" data-cat="states">
-        <div class="mono" style="font-size:0.7rem;color:var(--accent-2);margin-bottom:0.35rem;">TOPIC 12 · OPEN QUANTUM
-          SYSTEMS</div>
-        <h3 style="margin-top:0;">Density Matrices ($\rho$)</h3>
-        <p><strong>Definition:</strong> Statistical ensemble $\rho = \sum_i p_i |\psi_i\rangle\langle \psi_i|$ with
-          $\rho \succeq 0,\ \mathrm{Tr}(\rho) = 1$. Pure iff $\mathrm{Tr}(\rho^2) = 1$.</p>
-        <p><strong>QC Application:</strong> Essential for open quantum systems, Kraus noise channels, and subsystem
-          entanglement entropy $S(\rho_A) = -\mathrm{Tr}(\rho_A \log_2 \rho_A)$.</p>
-        <div class="card-subtle">
-          <div class="controls-row" style="margin-bottom:0.4rem;">
-            <label class="mono" style="font-size:0.76rem;">Mix weight p (|0⟩ vs |1⟩): <span id="mf-mix-v">0.00</span>
-              <input id="mf-mix" type="range" min="0" max="0.5" step="0.05" value="0" />
-            </label>
-          </div>
-          <div id="mf-rho-out" class="mono" style="font-size:0.78rem;color:var(--accent);"></div>
-        </div>
-      </article>
+      </section>
     </div>
   </main>
 
@@ -225,19 +236,80 @@
         document.querySelectorAll('.mf-filter').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const cat = btn.dataset.cat;
-        document.querySelectorAll('.mf-topic').forEach((card) => {
-          card.style.display = cat === 'all' || card.dataset.cat === cat ? '' : 'none';
+        document.querySelectorAll('.mf-band').forEach((band) => {
+          band.style.display = cat === 'all' || band.dataset.band === cat ? '' : 'none';
         });
       });
     });
+
+    function drawArgand(a, b) {
+      const canvas = document.getElementById('mf-argand-canvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = 200, h = 145;
+      if (canvas.width !== w * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const cx = w / 2, cy = h / 2;
+      const scale = Math.min(48, 48 / Math.max(1, Math.hypot(a, b) * 0.92));
+
+      ctx.strokeStyle = isLight ? 'rgba(71,85,105,0.28)' : 'rgba(154,173,196,0.26)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy);
+      ctx.moveTo(cx, 10); ctx.lineTo(cx, h - 10);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.setLineDash([2, 3]);
+      ctx.arc(cx, cy, scale, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const zx = cx + a * scale, zy = cy - b * scale;
+      const zcx = cx + a * scale, zcy = cy + b * scale;
+
+      ctx.strokeStyle = isLight ? '#6d28d9' : '#9b8cff';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(zcx, zcy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = isLight ? '#0369a1' : '#51d6f6';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(zx, zy);
+      ctx.stroke();
+
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.beginPath(); ctx.arc(zx, zy, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = isLight ? '#6d28d9' : '#9b8cff';
+      ctx.beginPath(); ctx.arc(zcx, zcy, 3.2, 0, Math.PI * 2); ctx.fill();
+
+      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = isLight ? '#0369a1' : '#51d6f6';
+      ctx.fillText('z', zx + 5, zy - 2);
+      ctx.fillStyle = isLight ? '#6d28d9' : '#9b8cff';
+      ctx.fillText('z*', zcx + 5, zcy + 9);
+    }
 
     function updateComplex() {
       const a = Number(document.getElementById('mf-a').value) || 0;
       const b = Number(document.getElementById('mf-b').value) || 0;
       const norm2 = a * a + b * b;
       const norm = Math.sqrt(norm2);
+      const argDeg = (Math.atan2(b, a) * 180) / Math.PI;
       document.getElementById('mf-complex-out').textContent =
-        `z* = ${a.toFixed(2)} ${b >= 0 ? '-' : '+'} ${Math.abs(b).toFixed(2)}i  |  |z|² = ${norm2.toFixed(3)}  |  |z| = ${norm.toFixed(3)}`;
+        `z* = ${a.toFixed(2)} ${b >= 0 ? '-' : '+'} ${Math.abs(b).toFixed(2)}i  |  |z|² = ${norm2.toFixed(3)}  |  φ = ${argDeg.toFixed(1)}°`;
+      drawArgand(a, b);
     }
 
     function vec(k) {

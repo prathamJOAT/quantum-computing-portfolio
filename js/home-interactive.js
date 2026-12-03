@@ -49,6 +49,7 @@ export function initHeroBlochSandbox() {
   let animProgress = 1;
   let camYaw = 0.62;
   let camPitch = 0.28;
+  let scrollYawOffset = 0;
   let phaseDrift = 0;
   let dragging = false;
   let lastX = 0;
@@ -138,8 +139,9 @@ export function initHeroBlochSandbox() {
   canvas.addEventListener('pointercancel', endDrag);
 
   function project(x, y, z, cx, cy, R) {
-    const cyaw = Math.cos(camYaw);
-    const syaw = Math.sin(camYaw);
+    const yaw = camYaw + scrollYawOffset;
+    const cyaw = Math.cos(yaw);
+    const syaw = Math.sin(yaw);
     const x1 = x * cyaw - y * syaw;
     const y1 = x * syaw + y * cyaw;
     const cp = Math.cos(camPitch);
@@ -147,6 +149,24 @@ export function initHeroBlochSandbox() {
     const z2 = y1 * sp + z * cp;
     return { sx: cx + x1 * R, sy: cy - z2 * R };
   }
+
+  // Subtle scroll-linked rotation + smooth hero depth transition (GPU rAF only)
+  const heroStage = document.querySelector('.hero-scroll-stage');
+  let hRaf = 0;
+  function updateHeroScroll() {
+    hRaf = 0;
+    if (reduceMotion()) return;
+    const sy = Math.min(window.scrollY, 520);
+    const ratio = sy / 520;
+    scrollYawOffset = ratio * 0.75;
+    if (heroStage) {
+      heroStage.style.transform = `translate3d(0, ${(ratio * 18).toFixed(1)}px, 0)`;
+      heroStage.style.opacity = `${Math.max(0.28, 1 - ratio * 0.62).toFixed(3)}`;
+    }
+  }
+  window.addEventListener('scroll', () => {
+    if (!hRaf) hRaf = requestAnimationFrame(updateHeroScroll);
+  }, { passive: true });
 
   function drawCircle(pts, color, dashed, cx, cy, R) {
     ctx.save();
@@ -830,5 +850,76 @@ export function initShowcasePreview() {
       torpedoOut.textContent = `1-shot Bell torpedo collapse: |${bits}⟩ (${bits === '11' ? 'Entangled pair fired → HIT candidate!' : 'Collapsed to |00⟩'})`;
     });
   }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. EVOLVING JOURNEY STICKY VISUAL STAGE (Responds to storystepchange)
+   ══════════════════════════════════════════════════════════════════════════ */
+export function initStoryVisualStage() {
+  const stage = document.getElementById('journey-stage-visual');
+  if (!stage) return;
+
+  const STAGES = [
+    {
+      eq: 'ψ(x) = A sin(kx)  ·  Classical Wave & Mechanics',
+      svg: `
+        <svg viewBox="0 0 280 90" width="100%" height="auto">
+          <line x1="12" y1="45" x2="268" y2="45" stroke="#9AADC4" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+          <path d="M 14 45 Q 46 8 78 45 T 142 45 T 206 45 T 268 45" fill="none" stroke="#51D6F6" stroke-width="2.2"/>
+          <text x="14" y="82" fill="#9AADC4" font-family="JetBrains Mono" font-size="8.5">Stage 01 · Physics Fundamentals (98/100 Board Exam)</text>
+        </svg>
+      `,
+    },
+    {
+      eq: 'X[k] = Σ x[n] e^{-i 2πkn/N}  ·  Linear Systems & DFT',
+      svg: `
+        <svg viewBox="0 0 280 90" width="100%" height="auto">
+          <line x1="12" y1="62" x2="268" y2="62" stroke="#9AADC4" stroke-opacity="0.35"/>
+          ${[26, 54, 82, 110, 138, 166, 194, 222, 250].map((x, idx) => {
+            const h = [12, 42, 24, 48, 18, 36, 14, 28, 10][idx];
+            return `<line x1="${x}" y1="62" x2="${x}" y2="${62 - h}" stroke="#51D6F6" stroke-width="2.2"/><circle cx="${x}" cy="${62 - h}" r="3.5" fill="#9B8CFF"/>`;
+          }).join('')}
+          <text x="14" y="82" fill="#9AADC4" font-family="JetBrains Mono" font-size="8.5">Stage 02 · Signal Processing &amp; EXTC Hardware (8.20/10)</text>
+        </svg>
+      `,
+    },
+    {
+      eq: 'θ_{t+1} = θ_t − η ∇L(θ)  ·  ML & Production Systems',
+      svg: `
+        <svg viewBox="0 0 280 90" width="100%" height="auto">
+          <path d="M 20 18 Q 140 88 260 22" fill="none" stroke="#9B8CFF" stroke-width="2"/>
+          <circle cx="88" cy="49" r="3.5" fill="#9AADC4"/>
+          <circle cx="122" cy="56" r="4" fill="#51D6F6"/>
+          <circle cx="144" cy="57" r="4.5" fill="#34D399"/>
+          <text x="14" y="82" fill="#9AADC4" font-family="JetBrains Mono" font-size="8.5">Stage 03 · Computational ML, Leap India &amp; SHAASTRA</text>
+        </svg>
+      `,
+    },
+    {
+      eq: 'τ_BP = 1166.08 (nk)^{-1.354}  ·  Barren Plateau Scaling',
+      svg: `
+        <svg viewBox="0 0 280 90" width="100%" height="auto">
+          <line x1="16" y1="48" x2="264" y2="48" stroke="#F87171" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+          <path d="M 22 18 Q 92 34 150 48 T 260 68" fill="none" stroke="#51D6F6" stroke-width="2.2"/>
+          <circle cx="150" cy="48" r="5" fill="#51D6F6"/>
+          <text x="158" y="42" fill="#51D6F6" font-family="JetBrains Mono" font-size="8.5">τ_BP Onset</text>
+          <text x="14" y="82" fill="#9AADC4" font-family="JetBrains Mono" font-size="8.5">Stage 04 · NPTEL IITM · Research · QBronze (Upcoming)</text>
+        </svg>
+      `,
+    },
+  ];
+
+  function renderStage(idx) {
+    const s = STAGES[idx] || STAGES[0];
+    stage.innerHTML = `
+      <div class="mono" style="font-size:0.72rem;color:var(--accent);margin-bottom:0.35rem;">${s.eq}</div>
+      ${s.svg}
+    `;
+  }
+
+  window.addEventListener('storystepchange', (e) => {
+    renderStage(e.detail?.index ?? 0);
+  });
+  renderStage(0);
 }
 
