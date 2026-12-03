@@ -76,6 +76,7 @@ export function initHeroBlochSandbox() {
       dispVec = { x: targetBloch.x, y: targetBloch.y, z: targetBloch.z };
     }
     updateReadouts(label);
+    if (typeof kickFrame === 'function') kickFrame();
   }
 
   // Preset state buttons: |0>, |1>, |+>, |->
@@ -127,6 +128,7 @@ export function initHeroBlochSandbox() {
     camPitch = Math.max(-1.15, Math.min(1.15, camPitch + (e.clientY - lastY) * 0.012));
     lastX = e.clientX;
     lastY = e.clientY;
+    if (reduceMotion() && typeof kickFrame === 'function') kickFrame();
   });
   const endDrag = () => {
     dragging = false;
@@ -161,9 +163,38 @@ export function initHeroBlochSandbox() {
     ctx.restore();
   }
 
+  const SPHERE_EQ = [];
+  const SPHERE_MX = [];
+  const SPHERE_MY = [];
+  for (let i = 0; i <= 52; i++) {
+    const a = (i / 52) * Math.PI * 2;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    SPHERE_EQ.push([c, s, 0]);
+    SPHERE_MX.push([c, 0, s]);
+    SPHERE_MY.push([0, c, s]);
+  }
+
+  let cachedW = canvas.clientWidth || 400;
+  const cachedH = 290;
+  let canvasVisible = true;
+  let rafId = 0;
+
+  function syncCanvasSize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    cachedW = canvas.clientWidth || 400;
+    canvas.width = cachedW * dpr;
+    canvas.height = cachedH * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  syncCanvasSize();
+
   function frame() {
+    rafId = 0;
+    if (!canvasVisible && animProgress >= 1) return;
+
     if (animProgress < 1) {
-      animProgress = Math.min(1, animProgress + 0.055);
+      animProgress = Math.min(1, animProgress + 0.06);
       const t = 1 - Math.pow(1 - animProgress, 3);
       let vx = startVec.x + (targetBloch.x - startVec.x) * t;
       let vy = startVec.y + (targetBloch.y - startVec.y) * t;
@@ -176,16 +207,10 @@ export function initHeroBlochSandbox() {
       }
       dispVec = { x: vx, y: vy, z: vz };
     }
-    if (!reduceMotion()) phaseDrift += 0.016;
+    if (!reduceMotion()) phaseDrift += 0.015;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cssW = canvas.clientWidth || 400;
-    const cssH = 290;
-    if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
-      canvas.width = cssW * dpr;
-      canvas.height = cssH * dpr;
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cssW = cachedW;
+    const cssH = cachedH;
     ctx.clearRect(0, 0, cssW, cssH);
 
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -197,15 +222,15 @@ export function initHeroBlochSandbox() {
     const R = Math.min(82, cssW * 0.24);
 
     // Subtle concentric orbital wave rings coupled to current vector phase
-    for (let i = 0; i < 7; i++) {
-      const rx = R * 0.78 + i * 13;
-      const ry = R * 0.34 + i * 5.2;
+    for (let i = 0; i < 6; i++) {
+      const rx = R * 0.78 + i * 14;
+      const ry = R * 0.34 + i * 5.6;
       const wobble = Math.sin(phaseDrift * 0.65 + i * 0.45) * 4 + (dispVec.x * 8);
       ctx.beginPath();
       ctx.ellipse(cx + wobble, cy + dispVec.y * 4, rx, ry, -0.2 + dispVec.y * 0.12, 0, Math.PI * 2);
       ctx.strokeStyle = i % 2 === 0
-        ? `rgba(${cyan}, ${(0.2 - i * 0.022).toFixed(3)})`
-        : `rgba(${violet}, ${(0.18 - i * 0.02).toFixed(3)})`;
+        ? `rgba(${cyan}, ${(0.19 - i * 0.022).toFixed(3)})`
+        : `rgba(${violet}, ${(0.17 - i * 0.02).toFixed(3)})`;
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -222,19 +247,10 @@ export function initHeroBlochSandbox() {
     ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    // Meridians + Equator
-    const eq = [];
-    const mx = [];
-    const my = [];
-    for (let i = 0; i <= 56; i++) {
-      const a = (i / 56) * Math.PI * 2;
-      eq.push([Math.cos(a), Math.sin(a), 0]);
-      mx.push([Math.cos(a), 0, Math.sin(a)]);
-      my.push([0, Math.cos(a), Math.sin(a)]);
-    }
-    drawCircle(eq, `rgba(${cyan}, 0.28)`, false, cx, cy, R);
-    drawCircle(mx, `rgba(${cyan}, 0.14)`, true, cx, cy, R);
-    drawCircle(my, `rgba(${violet}, 0.14)`, true, cx, cy, R);
+    // Precomputed Meridians + Equator
+    drawCircle(SPHERE_EQ, `rgba(${cyan}, 0.28)`, false, cx, cy, R);
+    drawCircle(SPHERE_MX, `rgba(${cyan}, 0.14)`, true, cx, cy, R);
+    drawCircle(SPHERE_MY, `rgba(${violet}, 0.14)`, true, cx, cy, R);
 
     // Axis Labels
     const axes = [
@@ -276,24 +292,40 @@ export function initHeroBlochSandbox() {
     ctx.lineWidth = 2.8;
     ctx.stroke();
 
+    // Zero-shadowBlur soft halo + crisp tip
     ctx.beginPath();
-    ctx.arc(tip.sx, tip.sy, 5.5, 0, Math.PI * 2);
-    ctx.fillStyle = `rgb(${cyan})`;
-    ctx.shadowColor = `rgb(${cyan})`;
-    ctx.shadowBlur = 12;
+    ctx.arc(tip.sx, tip.sy, 10.5, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${cyan}, 0.22)`;
     ctx.fill();
-    ctx.shadowBlur = 0;
 
-    if (!reduceMotion() || animProgress < 1) {
-      requestAnimationFrame(frame);
+    ctx.beginPath();
+    ctx.arc(tip.sx, tip.sy, 5.2, 0, Math.PI * 2);
+    ctx.fillStyle = `rgb(${cyan})`;
+    ctx.fill();
+
+    if ((!reduceMotion() && canvasVisible) || animProgress < 1) {
+      rafId = requestAnimationFrame(frame);
     }
+  }
+
+  function kickFrame() {
+    if (!rafId) rafId = requestAnimationFrame(frame);
+  }
+
+  if (typeof IntersectionObserver === 'function') {
+    const visObs = new IntersectionObserver((entries) => {
+      canvasVisible = entries[0]?.isIntersecting ?? true;
+      if (canvasVisible && !reduceMotion()) kickFrame();
+    }, { threshold: 0.05 });
+    visObs.observe(canvas);
   }
 
   updateReadouts('Preset |+⟩ = H|0⟩');
   frame();
   window.addEventListener('resize', () => {
-    if (reduceMotion()) frame();
-  });
+    syncCanvasSize();
+    frame();
+  }, { passive: true });
   window.addEventListener('themechange', () => {
     if (reduceMotion()) frame();
   });

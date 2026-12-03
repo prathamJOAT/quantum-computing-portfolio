@@ -172,15 +172,31 @@ export function mountBlochVisualizer(containerId) {
     ctx.restore();
   }
 
-  function render() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cssW = Math.min(440, canvas.parentElement?.clientWidth || 440);
-    const cssH = 380;
-    if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
-      canvas.width = cssW * dpr;
-      canvas.height = cssH * dpr;
-    }
+  const EQ_PTS = [];
+  const MX_PTS = [];
+  const MY_PTS = [];
+  for (let i = 0; i <= 56; i++) {
+    const t = (i / 56) * Math.PI * 2;
+    EQ_PTS.push([Math.cos(t), Math.sin(t), 0]);
+    MX_PTS.push([Math.cos(t), 0, Math.sin(t)]);
+    MY_PTS.push([0, Math.cos(t), Math.sin(t)]);
+  }
+
+  let cachedW = Math.min(440, canvas.parentElement?.clientWidth || 440);
+  const cachedH = 380;
+
+  function syncCanvasSize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    cachedW = Math.min(440, canvas.parentElement?.clientWidth || 440);
+    canvas.width = cachedW * dpr;
+    canvas.height = cachedH * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  syncCanvasSize();
+
+  function render() {
+    const cssW = cachedW;
+    const cssH = cachedH;
 
     const cx = cssW / 2;
     const cy = cssH / 2;
@@ -202,19 +218,9 @@ export function mountBlochVisualizer(containerId) {
     ctx.stroke();
 
     // Equator + meridians
-    const steps = 64;
-    const eq = [];
-    const mx = [];
-    const my = [];
-    for (let i = 0; i <= steps; i++) {
-      const t = (i / steps) * Math.PI * 2;
-      eq.push([Math.cos(t), Math.sin(t), 0]);
-      mx.push([Math.cos(t), 0, Math.sin(t)]);
-      my.push([0, Math.cos(t), Math.sin(t)]);
-    }
-    drawCircle(eq, colors.ring, false, cx, cy, scale);
-    drawCircle(mx, colors.meridian, true, cx, cy, scale);
-    drawCircle(my, colors.meridian, true, cx, cy, scale);
+    drawCircle(EQ_PTS, colors.ring, false, cx, cy, scale);
+    drawCircle(MX_PTS, colors.meridian, true, cx, cy, scale);
+    drawCircle(MY_PTS, colors.meridian, true, cx, cy, scale);
 
     // Axes: X, Y, Z
     const axes = [
@@ -280,12 +286,14 @@ export function mountBlochVisualizer(containerId) {
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(tip.sx, tip.sy, 6, 0, Math.PI * 2);
-    ctx.fillStyle = colors.tip;
-    ctx.shadowColor = colors.tip;
-    ctx.shadowBlur = 12;
+    ctx.arc(tip.sx, tip.sy, 11, 0, Math.PI * 2);
+    ctx.fillStyle = colors.glowInner;
     ctx.fill();
-    ctx.shadowBlur = 0;
+
+    ctx.beginPath();
+    ctx.arc(tip.sx, tip.sy, 5.8, 0, Math.PI * 2);
+    ctx.fillStyle = colors.tip;
+    ctx.fill();
 
     // Update numeric readout
     const degTheta = (bloch.theta * 180) / Math.PI;
@@ -375,7 +383,10 @@ export function mountBlochVisualizer(containerId) {
   });
 
   window.addEventListener('themechange', render);
-  window.addEventListener('resize', render);
+  window.addEventListener('resize', () => {
+    syncCanvasSize();
+    render();
+  });
   render();
 }
 

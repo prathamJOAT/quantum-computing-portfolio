@@ -105,32 +105,32 @@ body {
   content: '';
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
   pointer-events: none;
+  will-change: transform;
 }
 
 .qc-backdrop::before {
-  width: 520px;
-  height: 520px;
-  top: -160px;
-  right: -120px;
-  background: radial-gradient(circle, rgba(81, 214, 246, 0.11), transparent 70%);
+  width: 680px;
+  height: 680px;
+  top: -220px;
+  right: -180px;
+  background: radial-gradient(circle, rgba(81, 214, 246, 0.11) 0%, rgba(81, 214, 246, 0.04) 36%, transparent 70%);
 }
 
 .qc-backdrop::after {
-  width: 460px;
-  height: 460px;
-  bottom: 10%;
-  left: -140px;
-  background: radial-gradient(circle, rgba(155, 140, 255, 0.09), transparent 70%);
+  width: 620px;
+  height: 620px;
+  bottom: 4%;
+  left: -200px;
+  background: radial-gradient(circle, rgba(155, 140, 255, 0.09) 0%, rgba(155, 140, 255, 0.03) 38%, transparent 70%);
 }
 
 [data-theme="light"] .qc-backdrop::before {
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.08), transparent 70%);
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(2, 132, 199, 0.025) 38%, transparent 70%);
 }
 
 [data-theme="light"] .qc-backdrop::after {
-  background: radial-gradient(circle, rgba(109, 40, 217, 0.06), transparent 70%);
+  background: radial-gradient(circle, rgba(109, 40, 217, 0.06) 0%, rgba(109, 40, 217, 0.02) 38%, transparent 70%);
 }
 
 #qc-particles-bg {
@@ -142,13 +142,16 @@ body {
   pointer-events: none;
 }
 
-/* ── Reading Progress Hairline ── */
+/* ── Reading Progress Hairline (GPU transform only) ── */
 .reading-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
   z-index: 300;
   pointer-events: none;
@@ -294,15 +297,17 @@ pre {
   top: 0.75rem;
 }
 
-/* ── Navigation Bar (Single-Row Desktop) ── */
+/* ── Navigation Bar (Single-Row Desktop, zero full-width backdrop-blur scroll lag) ── */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 150;
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(8, 14, 24, 0.94);
   border-bottom: 1px solid var(--border);
+}
+
+[data-theme="light"] .site-header {
+  background: rgba(245, 248, 252, 0.96);
 }
 
 .nav-bar {
@@ -1748,15 +1753,13 @@ details.qc-accordion .acc-body {
   opacity: 1;
 }
 
-/* Mouse-responsive parallax on backdrop orbs */
+/* Mouse-responsive parallax isolated to .qc-backdrop pseudo-elements */
 .qc-backdrop::before {
-  transform: translate3d(calc(var(--mouse-x, 0) * -18px), calc(var(--mouse-y, 0) * -14px), 0);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -14px), 0);
 }
 
 .qc-backdrop::after {
-  transform: translate3d(calc(var(--mouse-x, 0) * 16px), calc(var(--mouse-y, 0) * 16px), 0);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 16px), 0);
 }
 
 /* ── Hero Interactive Gate Bar & Probability Wave Strip ── */
@@ -1949,10 +1952,12 @@ details.qc-accordion .acc-body {
   left: 0.65rem;
   top: 0.5rem;
   width: 2px;
-  height: 0%;
+  height: calc(100% - 1rem);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
   background: linear-gradient(180deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 12px var(--accent-glow);
-  transition: height 0.12s linear;
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 .story-step {

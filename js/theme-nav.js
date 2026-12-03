@@ -139,13 +139,23 @@ function renderFooter() {
 
 function initProgressAndParticles() {
   const bar = document.getElementById('reading-progress');
+  let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  let barRaf = 0;
+
   const updateProgress = () => {
+    barRaf = 0;
     if (!bar) return;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
-    bar.style.width = `${pct.toFixed(1)}%`;
+    const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    bar.style.transform = `scaleX(${pct.toFixed(4)})`;
   };
-  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (!barRaf) barRaf = requestAnimationFrame(updateProgress);
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (!barRaf) barRaf = requestAnimationFrame(updateProgress);
+  }, { passive: true });
   updateProgress();
 
   const canvas = document.getElementById('qc-particles-bg');
@@ -157,41 +167,60 @@ function initProgressAndParticles() {
   let w = 0;
   let h = 0;
   let particles = [];
+  let rafId = 0;
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(34, Math.max(14, Math.floor((w * h) / 48000)));
+    const count = Math.min(24, Math.max(12, Math.floor((w * h) / 68000)));
     particles = Array.from({ length: count }, (_, i) => ({
       x: ((i * 197) % 997) / 997 * w,
       y: ((i * 313) % 991) / 991 * h,
-      r: 1 + (i % 3) * 0.45,
-      vx: (((i % 5) - 2) * 0.08) || 0.05,
-      vy: ((((i + 2) % 5) - 2) * 0.06) || -0.04,
+      r: 1 + (i % 3) * 0.4,
+      vx: (((i % 5) - 2) * 0.06) || 0.04,
+      vy: ((((i + 2) % 5) - 2) * 0.05) || -0.03,
       violet: i % 4 === 0,
     }));
   }
 
   function drawFrame() {
+    rafId = 0;
+    if (document.hidden) return;
     ctx.clearRect(0, 0, w, h);
     const dark = getTheme() === 'dark';
-    for (const p of particles) {
+
+    // Two batched fill passes (cyan group + violet group) instead of 24 separate draw calls
+    ctx.fillStyle = dark ? 'rgba(81, 214, 246, 0.22)' : 'rgba(2, 132, 199, 0.14)';
+    ctx.beginPath();
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
       if (!reduceMotion) {
         p.x = (p.x + p.vx + w) % w;
         p.y = (p.y + p.vy + h) % h;
       }
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.violet
-        ? (dark ? 'rgba(155, 140, 255, 0.24)' : 'rgba(109, 40, 217, 0.14)')
-        : (dark ? 'rgba(81, 214, 246, 0.22)' : 'rgba(2, 132, 199, 0.14)');
-      ctx.fill();
+      if (!p.violet) {
+        ctx.moveTo(p.x + p.r, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      }
     }
-    if (!reduceMotion) requestAnimationFrame(drawFrame);
+    ctx.fill();
+
+    ctx.fillStyle = dark ? 'rgba(155, 140, 255, 0.24)' : 'rgba(109, 40, 217, 0.14)';
+    ctx.beginPath();
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (p.violet) {
+        ctx.moveTo(p.x + p.r, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+
+    if (!reduceMotion) rafId = requestAnimationFrame(drawFrame);
   }
 
   resize();
@@ -199,9 +228,12 @@ function initProgressAndParticles() {
   window.addEventListener('resize', () => {
     resize();
     if (reduceMotion) drawFrame();
-  });
+  }, { passive: true });
   window.addEventListener('themechange', () => {
     if (reduceMotion) drawFrame();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !reduceMotion && !rafId) drawFrame();
   });
 }
 
@@ -237,18 +269,40 @@ function initCursorSpotlight() {
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) return;
 
-  window.addEventListener('pointermove', (e) => {
-    const nx = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
-    const ny = (e.clientY / (window.innerHeight || 1)) * 2 - 1;
-    document.documentElement.style.setProperty('--mouse-x', nx.toFixed(3));
-    document.documentElement.style.setProperty('--mouse-y', ny.toFixed(3));
-  }, { passive: true });
+  const backdrop = document.querySelector('.qc-backdrop');
+  let pRaf = 0;
+  let lastNx = 0;
+  let lastNy = 0;
+
+  if (backdrop) {
+    window.addEventListener('pointermove', (e) => {
+      lastNx = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
+      lastNy = (e.clientY / (window.innerHeight || 1)) * 2 - 1;
+      if (!pRaf) {
+        pRaf = requestAnimationFrame(() => {
+          pRaf = 0;
+          backdrop.style.setProperty('--mx', lastNx.toFixed(3));
+          backdrop.style.setProperty('--my', lastNy.toFixed(3));
+        });
+      }
+    }, { passive: true });
+  }
 
   document.querySelectorAll('.spotlight-surface').forEach((el) => {
+    let sRaf = 0;
+    let sx = 0;
+    let sy = 0;
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
-      el.style.setProperty('--spot-x', `${e.clientX - r.left}px`);
-      el.style.setProperty('--spot-y', `${e.clientY - r.top}px`);
+      sx = e.clientX - r.left;
+      sy = e.clientY - r.top;
+      if (!sRaf) {
+        sRaf = requestAnimationFrame(() => {
+          sRaf = 0;
+          el.style.setProperty('--spot-x', `${sx}px`);
+          el.style.setProperty('--spot-y', `${sy}px`);
+        });
+      }
     }, { passive: true });
   });
 }
@@ -262,37 +316,49 @@ function initScrollStorytelling() {
   const activeNumEl = document.getElementById('story-active-num');
   const activeTitleEl = document.getElementById('story-active-title');
   const activeMetricEl = document.getElementById('story-active-metric');
+  let sRaf = 0;
+  let lastActiveIdx = -1;
 
   function updateStory() {
+    sRaf = 0;
     const rect = rail.getBoundingClientRect();
     const viewMid = window.innerHeight * 0.45;
     const raw = (viewMid - rect.top) / Math.max(1, rect.height);
-    const pct = Math.max(0, Math.min(100, raw * 100));
-    fill.style.height = `${pct.toFixed(1)}%`;
+    const scaleY = Math.max(0, Math.min(1, raw));
 
     let bestIdx = 0;
     let bestDist = Infinity;
-    steps.forEach((step, idx) => {
-      const sr = step.getBoundingClientRect();
+    for (let idx = 0; idx < steps.length; idx++) {
+      const sr = steps[idx].getBoundingClientRect();
       const center = sr.top + sr.height * 0.35;
       const dist = Math.abs(center - viewMid);
       if (dist < bestDist) {
         bestDist = dist;
         bestIdx = idx;
       }
-    });
+    }
 
-    steps.forEach((s, i) => s.classList.toggle('is-active', i === bestIdx));
-    const cur = steps[bestIdx];
-    if (cur && activeNumEl && activeTitleEl && activeMetricEl) {
-      activeNumEl.textContent = cur.dataset.stepNum || `0${bestIdx + 1}`;
-      activeTitleEl.textContent = cur.dataset.stepTitle || '';
-      activeMetricEl.textContent = cur.dataset.stepMetric || '';
+    // Write phase after all DOM reads (pure GPU transform + rare active-step swap)
+    fill.style.transform = `scaleY(${scaleY.toFixed(4)})`;
+
+    if (bestIdx !== lastActiveIdx) {
+      lastActiveIdx = bestIdx;
+      steps.forEach((s, i) => s.classList.toggle('is-active', i === bestIdx));
+      const cur = steps[bestIdx];
+      if (cur && activeNumEl && activeTitleEl && activeMetricEl) {
+        activeNumEl.textContent = cur.dataset.stepNum || `0${bestIdx + 1}`;
+        activeTitleEl.textContent = cur.dataset.stepTitle || '';
+        activeMetricEl.textContent = cur.dataset.stepMetric || '';
+      }
     }
   }
 
-  window.addEventListener('scroll', updateStory, { passive: true });
-  window.addEventListener('resize', updateStory, { passive: true });
+  const scheduleStory = () => {
+    if (!sRaf) sRaf = requestAnimationFrame(updateStory);
+  };
+
+  window.addEventListener('scroll', scheduleStory, { passive: true });
+  window.addEventListener('resize', scheduleStory, { passive: true });
   updateStory();
 }
 
