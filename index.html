@@ -50,56 +50,63 @@
           <span>&middot;</span>
           <a href="mailto:prathambhandari108@gmail.com">prathambhandari108@gmail.com</a>
         </div>
+
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <span class="hero-scroll-cue-line"></span>
+          <span>Scroll through research &amp; interactive labs</span>
+        </div>
       </div>
 
-      <aside class="hero-visual-panel spotlight-surface border-beam" aria-label="Interactive Bloch sphere and gate simulator">
+      <aside class="hero-visual-panel" aria-label="Interactive Bloch sphere and gate simulator">
         <div class="hero-visual-head">
           <span class="mono" style="font-size:0.7rem;color:var(--accent);letter-spacing:0.08em;">DRAG TO ORBIT &middot; REAL QUANTUM-CORE ENGINE</span>
           <span class="badge badge-violet" id="hero-state-badge">Preset |+⟩ = H|0⟩</span>
         </div>
 
         <div class="hero-visual-canvas-wrap">
-          <canvas id="hero-quantum-canvas" width="400" height="290" style="cursor:grab;touch-action:none;"></canvas>
+          <canvas id="hero-quantum-canvas" width="440" height="315" style="cursor:grab;touch-action:none;"></canvas>
         </div>
 
-        <div class="hero-controls-grid">
-          <div class="hero-control-row">
-            <span class="hero-control-lbl">STATE</span>
-            <button type="button" class="hero-state-btn" data-preset="0">|0⟩</button>
-            <button type="button" class="hero-state-btn" data-preset="1">|1⟩</button>
-            <button type="button" class="hero-state-btn active" data-preset="plus">|+⟩</button>
-            <button type="button" class="hero-state-btn" data-preset="minus">|−⟩</button>
+        <div class="hero-controls-dock spotlight-surface border-beam">
+          <div class="hero-controls-grid">
+            <div class="hero-control-row">
+              <span class="hero-control-lbl">STATE</span>
+              <button type="button" class="hero-state-btn" data-preset="0">|0⟩</button>
+              <button type="button" class="hero-state-btn" data-preset="1">|1⟩</button>
+              <button type="button" class="hero-state-btn active" data-preset="plus">|+⟩</button>
+              <button type="button" class="hero-state-btn" data-preset="minus">|−⟩</button>
+            </div>
+            <div class="hero-control-row">
+              <span class="hero-control-lbl">GATE</span>
+              <button type="button" class="hero-gate-btn" data-gate="X" title="Pauli-X bit flip">X</button>
+              <button type="button" class="hero-gate-btn" data-gate="Y" title="Pauli-Y bit+phase flip">Y</button>
+              <button type="button" class="hero-gate-btn" data-gate="Z" title="Pauli-Z phase flip">Z</button>
+              <button type="button" class="hero-gate-btn" data-gate="H" title="Hadamard superposition">H</button>
+              <span class="mono" id="hero-gate-trace" style="font-size:0.69rem;color:var(--text-muted);margin-left:auto;">|0⟩ &rarr; H</span>
+            </div>
           </div>
-          <div class="hero-control-row">
-            <span class="hero-control-lbl">GATE</span>
-            <button type="button" class="hero-gate-btn" data-gate="X" title="Pauli-X bit flip">X</button>
-            <button type="button" class="hero-gate-btn" data-gate="Y" title="Pauli-Y bit+phase flip">Y</button>
-            <button type="button" class="hero-gate-btn" data-gate="Z" title="Pauli-Z phase flip">Z</button>
-            <button type="button" class="hero-gate-btn" data-gate="H" title="Hadamard superposition">H</button>
-            <span class="mono" id="hero-gate-trace" style="font-size:0.69rem;color:var(--text-muted);margin-left:auto;">|0⟩ &rarr; H</span>
-          </div>
-        </div>
 
-        <div class="hero-wave-bars">
-          <div class="hero-wave-bar-item">
-            <div>$|\alpha|^2 = P(|0\rangle)$</div>
-            <div class="hero-wave-track"><div class="hero-wave-fill" id="hero-bar-0" style="width:50%;"></div></div>
+          <div class="hero-wave-bars">
+            <div class="hero-wave-bar-item">
+              <div>$|\alpha|^2 = P(|0\rangle)$</div>
+              <div class="hero-wave-track"><div class="hero-wave-fill" id="hero-bar-0" style="width:50%;"></div></div>
+            </div>
+            <div class="hero-wave-bar-item">
+              <div>$|\beta|^2 = P(|1\rangle)$</div>
+              <div class="hero-wave-track"><div class="hero-wave-fill" id="hero-bar-1" style="width:50%;"></div></div>
+            </div>
           </div>
-          <div class="hero-wave-bar-item">
-            <div>$|\beta|^2 = P(|1\rangle)$</div>
-            <div class="hero-wave-track"><div class="hero-wave-fill" id="hero-bar-1" style="width:50%;"></div></div>
-          </div>
-        </div>
 
-        <div class="hero-telemetry">
-          <div id="hero-state-expr" style="color:var(--text-strong);">|ψ⟩ = (0.71)|0⟩ + (0.71)|1⟩</div>
-          <div id="hero-state-probs" style="color:var(--accent);">P(0)=50.0% &middot; P(1)=50.0%</div>
+          <div class="hero-telemetry">
+            <div id="hero-state-expr" style="color:var(--text-strong);">|ψ⟩ = (0.71)|0⟩ + (0.71)|1⟩</div>
+            <div id="hero-state-probs" style="color:var(--accent);">P(0)=50.0% &middot; P(1)=50.0%</div>
+          </div>
         </div>
       </aside>
     </section>
 
-    <!-- ── 01 // ULTRAHUMAN / RAYCAST BENTO OVERVIEW + INTERACTIVE RESEARCH EXPLORER ── -->
-    <section class="container section-block reveal" aria-label="Bento architecture and research domains">
+    <!-- ── 01 // UNIFIED LINEAR / RAYCAST FLUSH HAIRLINE BENTO & LIVE EXPLORER ── -->
+    <section class="container section-block reveal" aria-label="Bento architecture and live interactive domains">
       <div class="section-divider">
         <span class="divider-num">01</span>
         <div class="divider-line"></div>
@@ -107,126 +114,75 @@
       </div>
       <h2>Domains of Investigation &amp; Interactive Laboratories</h2>
       <p class="lead" style="margin-bottom:1.5rem;">
-        Every core area of this portfolio pairs mathematical formalism with bespoke interactive modules and reproducible simulation outputs.
+        Every core area pairs exact browser-executed math with dedicated laboratories—unified inside one architectural command grid.
       </p>
 
-      <!-- Asymmetric 6-Module Raycast/Ultrahuman Bento Grid -->
-      <div class="bento-matrix" style="margin-bottom:2rem;">
-        <article class="bento-tile bento-span-7 spotlight-surface border-beam">
+      <!-- Flush 1px Hairline Linear/Raycast Matrix + Embedded Live Domain Switcher -->
+      <div class="bento-flush">
+        <article class="bento-tile bento-span-7 spotlight-surface">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
-              <span class="badge badge-warn">05 · Featured Research Dossier</span>
-              <span class="mono" style="font-size:0.7rem;color:var(--accent);">τ_BP = 1166.08(nk)⁻¹·³⁵⁴</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+              <span class="badge badge-warn">Featured Research Exhibition</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--accent);">τ_BP = 1166.08(nk)⁻¹·³⁵⁴</span>
             </div>
-            <h3 style="margin-top:0;font-size:1.32rem;">Barren Plateau Onset Characterization</h3>
-            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.85rem;">
-              Joint paper quantifying finite-depth trainability limits across 1D Brick-Wall ($c=1.448$), 2D Grid ($c=0.817$), and All-to-All ($c=0.499$) circuits up to $n=20$.
+            <h3 style="margin-top:0;font-size:1.38rem;">Barren Plateau Onset Characterization</h3>
+            <p style="font-size:0.89rem;color:var(--text-muted);margin-bottom:1rem;">
+              Joint pre-submission manuscript with Razeen Saiyed (mentors: Dr. Sanober Shaikh &amp; Dr. Sanjay Pandey) quantifying finite-depth trainability breakdown across 1D Brick-Wall ($c=1.448$), 2D Grid ($c=0.817$), and All-to-All ($c=0.499$) circuits up to $n=20$.
             </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+              <span class="badge badge-ok">71.0% held-out (&plusmn;1 L)</span>
+              <span class="badge badge-violet">PL / QK r = 1.000</span>
+              <span class="badge badge-accent">M* = 100 shots</span>
+            </div>
           </div>
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;align-items:center;">
-            <span class="mono" style="font-size:0.73rem;color:var(--ok);">71.0% held-out accuracy (&plusmn;1 L) · PL/QK r=1.000</span>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;align-items:center;">
             <a class="btn btn-sm btn-primary btn-magnetic" href="./research.html">Enter Research Exhibition &rarr;</a>
+            <a class="mono" style="font-size:0.75rem;" href="./implementations.html#quantum-experiments">Code Architecture &rarr;</a>
           </div>
         </article>
 
-        <article class="bento-tile bento-span-5 spotlight-surface">
+        <!-- Embedded Live Domain Switcher (Replaces Duplicate Second Grid) -->
+        <article class="bento-tile bento-span-5 spotlight-surface" style="padding:1.25rem 1.35rem;">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
-              <span class="badge badge-accent">06 · Quantum Lab IDE</span>
-              <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">1–4 QUBITS</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.65rem;">
+              <span class="mono" style="font-size:0.7rem;color:var(--accent);letter-spacing:0.08em;">LIVE BROWSER SANDBOX</span>
+              <div class="bento-seg-bar" role="tablist" aria-label="Research domains">
+                <button type="button" class="explorer-tab active" role="tab" aria-selected="true" data-domain="qc">QC</button>
+                <button type="button" class="explorer-tab" role="tab" aria-selected="false" data-domain="algo">Grover</button>
+                <button type="button" class="explorer-tab" role="tab" aria-selected="false" data-domain="qis">Bell</button>
+                <button type="button" class="explorer-tab" role="tab" aria-selected="false" data-domain="qml">QML</button>
+              </div>
             </div>
-            <h3 style="margin-top:0;">Circuit Builder &amp; 3D Bloch Sphere</h3>
-            <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">
-              Drag-and-drop unitary IDE, step-by-step Dirac statevectors, 1,024-shot histograms, and smooth SLERP Bloch animations.
-            </p>
+            <div id="explorer-stage" role="tabpanel"></div>
           </div>
-          <a class="mono" style="font-size:0.78rem;" href="./lab.html">Launch Quantum Lab &rarr;</a>
         </article>
 
         <article class="bento-tile bento-span-4 spotlight-surface">
           <div>
-            <span class="badge badge-accent">01 · Quantum Computing</span>
-            <h3 style="margin-top:0.55rem;">Unitary Synthesis</h3>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Multi-qubit statevector &amp; hardware-efficient ansatz circuit compilation.</p>
-          </div>
-          <div class="bento-art mono" style="font-size:0.74rem;color:var(--accent);">q0: |0⟩─[H]─■─ | q1: |0⟩───⊕─</div>
-        </article>
-
-        <article class="bento-tile bento-span-4 spotlight-surface">
-          <div>
-            <span class="badge badge-violet">02 · Quantum Algorithms</span>
-            <h3 style="margin-top:0.55rem;">Amplitude Speedups</h3>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Deutsch-Jozsa, Grover $O(\sqrt{N})$, QFT, QPE, and Teleportation walkthroughs.</p>
+            <span class="badge badge-accent">Quantum Algorithms</span>
+            <h3 style="margin-top:0.55rem;">Amplitude Speedups &amp; Circuits</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Interactive SVG schematics for Deutsch-Jozsa, Grover 2D subspace rotation, QFT, QPE &amp; Teleportation.</p>
           </div>
           <a class="mono" style="font-size:0.76rem;" href="./algorithms.html">Open Algorithm Lab &rarr;</a>
         </article>
 
         <article class="bento-tile bento-span-4 spotlight-surface">
           <div>
-            <span class="badge badge-ok">03 · Quantum Information</span>
-            <h3 style="margin-top:0.55rem;">Noise &amp; Error Recovery</h3>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Kraus operators $\sum E_k \rho E_k^\dagger$, Bloch shrinking, and 3-qubit repetition code.</p>
+            <span class="badge badge-ok">Noise &amp; Error Correction</span>
+            <h3 style="margin-top:0.55rem;">Kraus Channels &amp; Bloch Contraction</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Density-matrix $\sum E_k \rho E_k^\dagger$ decoherence plus animated 3-qubit parity-syndrome QEC circuit.</p>
           </div>
-          <a class="mono" style="font-size:0.76rem;" href="./noise.html">Simulate Kraus Noise &rarr;</a>
+          <a class="mono" style="font-size:0.76rem;" href="./noise.html">Simulate Noise &amp; QEC &rarr;</a>
         </article>
 
-        <article class="bento-tile bento-span-6 spotlight-surface">
+        <article class="bento-tile bento-span-4 spotlight-surface">
           <div>
-            <span class="badge badge-violet">04 · Quantum Machine Learning</span>
-            <h3 style="margin-top:0.55rem;">Variational Loss &amp; Gradient Scaling</h3>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">Empirical barren-plateau scaling $C(\boldsymbol{\theta}) = \langle 0^{\otimes n}|U^\dagger O_k U|0^{\otimes n}\rangle$ and parameter-shift analysis.</p>
+            <span class="badge badge-violet">Quantum Lab &amp; Math</span>
+            <h3 style="margin-top:0.55rem;">1–4 Qubit IDE &amp; Foundations</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Multi-qubit circuit IDE alongside 12 interactive Hilbert-space, Argand phasor &amp; Dirac modules.</p>
           </div>
-          <a class="mono" style="font-size:0.76rem;" href="./research.html#inside-the-research">Inspect Equation Explorer &rarr;</a>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;" class="mono"><a style="font-size:0.76rem;" href="./lab.html">Quantum Lab &rarr;</a><a style="font-size:0.76rem;" href="./foundations.html">Foundations &rarr;</a></div>
         </article>
-
-        <article class="bento-tile bento-span-6 spotlight-surface">
-          <div>
-            <span class="badge">Foundations &amp; EXTC Record</span>
-            <h3 style="margin-top:0.55rem;">Linear Algebra &amp; University Preparation</h3>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">12 interactive Dirac/density-matrix modules plus 8-semester Mumbai EXTC trajectory (CGPI 8.20/10).</p>
-          </div>
-          <div style="display:flex;gap:1rem;" class="mono"><a style="font-size:0.76rem;" href="./foundations.html">Foundations &rarr;</a><a style="font-size:0.76rem;" href="./about.html">About &rarr;</a></div>
-        </article>
-      </div>
-
-      <div class="research-explorer">
-        <div class="explorer-tabs" role="tablist" aria-label="Research domains">
-          <button type="button" class="explorer-tab spotlight-surface active" role="tab" aria-selected="true" data-domain="qc">
-            <div class="explorer-tab-head">
-              <span class="explorer-tab-title">Quantum Computing</span>
-              <span class="badge badge-accent">2-Qubit Bus</span>
-            </div>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Unitary gate composition, statevector synthesis &amp; hardware ansätze.</p>
-          </button>
-
-          <button type="button" class="explorer-tab spotlight-surface" role="tab" aria-selected="false" data-domain="algo">
-            <div class="explorer-tab-head">
-              <span class="explorer-tab-title">Quantum Algorithms</span>
-              <span class="badge badge-violet">Grover O(√N)</span>
-            </div>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Amplitude amplification, phase kickback, QFT &amp; QPE spectra.</p>
-          </button>
-
-          <button type="button" class="explorer-tab spotlight-surface" role="tab" aria-selected="false" data-domain="qis">
-            <div class="explorer-tab-head">
-              <span class="explorer-tab-title">Quantum Information Science</span>
-              <span class="badge badge-accent">Bell Collapse</span>
-            </div>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Entanglement correlations, BB84 QKD, Kraus noise &amp; syndrome recovery.</p>
-          </button>
-
-          <button type="button" class="explorer-tab spotlight-surface" role="tab" aria-selected="false" data-domain="qml">
-            <div class="explorer-tab-head">
-              <span class="explorer-tab-title">Quantum Machine Learning</span>
-              <span class="badge badge-violet">⟨Z(θ)⟩ Sweep</span>
-            </div>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Parameterized circuits, gradient variance scaling &amp; barren plateaus.</p>
-          </button>
-        </div>
-
-        <div class="explorer-stage spotlight-surface" id="explorer-stage" role="tabpanel">
-          <!-- Populated interactively by js/home-interactive.js -->
-        </div>
       </div>
     </section>
 

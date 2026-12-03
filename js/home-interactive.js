@@ -156,12 +156,12 @@ export function initHeroBlochSandbox() {
   function updateHeroScroll() {
     hRaf = 0;
     if (reduceMotion()) return;
-    const sy = Math.min(window.scrollY, 520);
-    const ratio = sy / 520;
-    scrollYawOffset = ratio * 0.75;
+    const sy = Math.min(window.scrollY, 620);
+    const ratio = sy / 620;
+    scrollYawOffset = ratio * 1.45;
     if (heroStage) {
-      heroStage.style.transform = `translate3d(0, ${(ratio * 18).toFixed(1)}px, 0)`;
-      heroStage.style.opacity = `${Math.max(0.28, 1 - ratio * 0.62).toFixed(3)}`;
+      heroStage.style.transform = `translate3d(0, ${(ratio * 14).toFixed(1)}px, 0) scale(${(1 - ratio * 0.045).toFixed(4)})`;
+      heroStage.style.opacity = `${Math.max(0.45, 1 - ratio * 0.45).toFixed(3)}`;
     }
   }
   window.addEventListener('scroll', () => {
@@ -195,14 +195,14 @@ export function initHeroBlochSandbox() {
     SPHERE_MY.push([0, c, s]);
   }
 
-  let cachedW = canvas.clientWidth || 400;
-  const cachedH = 290;
+  let cachedW = canvas.clientWidth || 440;
+  const cachedH = 315;
   let canvasVisible = true;
   let rafId = 0;
 
   function syncCanvasSize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    cachedW = canvas.clientWidth || 400;
+    cachedW = canvas.clientWidth || 440;
     canvas.width = cachedW * dpr;
     canvas.height = cachedH * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -239,7 +239,7 @@ export function initHeroBlochSandbox() {
     const txt = dark ? '#9AADC4' : '#4B5D75';
     const cx = cssW * 0.5;
     const cy = cssH * 0.5;
-    const R = Math.min(82, cssW * 0.24);
+    const R = Math.min(102, cssW * 0.25);
 
     // Subtle concentric orbital wave rings coupled to current vector phase
     for (let i = 0; i < 6; i++) {

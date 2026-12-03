@@ -583,47 +583,56 @@ main {
   line-height: 1.72;
 }
 
-/* ── Two-Column Homepage Hero ── */
+/* ── Two-Column Homepage Hero (Full-Viewport Spatial Ultrahuman Stage) ── */
 .hero-split {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.92fr);
-  gap: 2.75rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: 2.5rem;
   align-items: center;
-  padding: 1.75rem 0 2.75rem;
+  min-height: calc(100vh - 64px);
+  padding: 2rem 0 3.25rem;
   border-bottom: 1px solid var(--border);
 }
 
 .hero-title {
-  font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+  font-size: clamp(2.45rem, 4.7vw, 4.1rem);
   font-weight: 700;
-  line-height: 1.09;
-  letter-spacing: -0.028em;
-  margin-bottom: 1.1rem;
+  line-height: 1.03;
+  letter-spacing: -0.038em;
+  margin-bottom: 1.15rem;
 }
 
 .hero-title .text-accent {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+  background: linear-gradient(100deg, var(--accent) 0%, #7DE4FA 42%, var(--accent-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .hero-identity {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-strong);
-  margin-bottom: 1rem;
-  padding: 0.5rem 0.85rem;
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--accent);
-  border-radius: 6px;
-  width: fit-content;
+  margin-bottom: 1.05rem;
+  padding: 0;
+  background: transparent;
+  border: none;
   max-width: 100%;
+}
+
+.hero-identity::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+  flex-shrink: 0;
 }
 
 .hero-identity span.sep {
@@ -632,6 +641,24 @@ main {
 
 .hero-identity span.muted {
   color: var(--text-muted);
+}
+
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-scroll-cue-line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
 }
 
 .hero-cta-row {
@@ -662,19 +689,19 @@ main {
   border-bottom-color: var(--accent);
 }
 
-/* Right Hero Quantum Visualization Instrument */
+/* Right Hero Borderless Spatial Quantum Sphere Stage */
 .hero-visual-panel {
   position: relative;
-  background: linear-gradient(155deg, rgba(16, 27, 43, 0.92), rgba(8, 14, 24, 0.96));
-  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 42%, rgba(81, 214, 246, 0.12) 0%, rgba(155, 140, 255, 0.05) 45%, transparent 72%);
+  border: none;
   border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(81, 214, 246, 0.14);
-  overflow: hidden;
+  padding: 0.75rem 0.5rem;
+  box-shadow: none;
+  overflow: visible;
 }
 
 [data-theme="light"] .hero-visual-panel {
-  background: linear-gradient(155deg, #FFFFFF, #EFF5FC);
+  background: radial-gradient(circle at 50% 42%, rgba(2, 132, 199, 0.12) 0%, rgba(109, 40, 217, 0.05) 48%, transparent 74%);
 }
 
 .hero-visual-head {
@@ -682,7 +709,7 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.25rem;
 }
 
 .hero-visual-canvas-wrap {
@@ -690,14 +717,26 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 295px;
+  min-height: 315px;
 }
 
 #hero-quantum-canvas {
   width: 100%;
-  max-width: 400px;
-  height: 295px;
+  max-width: 440px;
+  height: 315px;
   display: block;
+}
+
+.hero-controls-dock {
+  background: rgba(12, 21, 36, 0.78);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  margin-top: 0.25rem;
+}
+
+[data-theme="light"] .hero-controls-dock {
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .hero-state-pills {
@@ -1914,6 +1953,39 @@ details.qc-accordion .acc-body {
   }
 }
 
+.bento-seg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.bento-seg-bar .explorer-tab {
+  width: auto !important;
+  text-align: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+}
+
+.bento-seg-bar .explorer-tab:hover {
+  transform: none;
+  border-color: var(--border-strong);
+  color: var(--text-strong);
+}
+
+.bento-seg-bar .explorer-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* ── Sticky Scroll Storytelling Journey (Scroll-Filling Progress Rail) ── */
 .story-layout {
   display: grid;
@@ -1964,19 +2036,31 @@ details.qc-accordion .acc-body {
 
 .story-step {
   position: relative;
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.35rem 1.45rem;
-  opacity: 0.72;
-  transition: opacity 0.28s ease, border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1.65rem 0.5rem 1.65rem 0;
+  opacity: 0.48;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.story-step:last-child {
+  border-bottom: none;
 }
 
 .story-step.is-active {
   opacity: 1;
-  border-color: var(--border-strong);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow-md);
+  transform: translate3d(0, 0, 0);
+}
+
+.story-step.is-active h3 {
+  color: var(--text-strong);
+}
+
+.story-step.is-active p {
+  color: var(--text) !important;
 }
 
 .story-node {
@@ -2017,40 +2101,44 @@ details.qc-accordion .acc-body {
 
 /* ── Interactive Mathematical Bridge Workbench ── */
 .bridge-workbench {
-  background: var(--bg-2);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 1.65rem;
-  box-shadow: var(--shadow-md);
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1.75rem 0;
+  box-shadow: none;
 }
 
 .bridge-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: stretch;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
 
 .bridge-pane {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.15rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem 0.25rem;
 }
 
 .bridge-pane--quantum {
-  border-color: rgba(81, 214, 246, 0.28);
-  background: linear-gradient(155deg, rgba(81, 214, 246, 0.06), rgba(155, 140, 255, 0.04));
+  border: none;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, rgba(81, 214, 246, 0.055), rgba(155, 140, 255, 0.04));
+  border-left: 2px solid var(--accent);
 }
 
 .bridge-connector {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  color: var(--accent-2);
+  width: 1px;
+  background: var(--border);
+  color: transparent;
+  font-size: 0;
+  overflow: hidden;
 }
 
 @media (max-width: 780px) {
@@ -2377,13 +2465,46 @@ details.qc-accordion .acc-body {
   will-change: transform;
 }
 
-/* Premium Asymmetric Ultrahuman / Raycast Bento Matrix (6 distinct modules) */
+/* Premium Flush Linear / Raycast Architectural Hairline Bento Matrix */
 .bento-matrix {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.15rem;
 }
 
+.bento-flush {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.bento-flush > .bento-tile {
+  background: #09101D;
+  border: none;
+  border-radius: 0;
+  padding: 1.65rem 1.75rem;
+  transition: background-color 0.22s ease;
+}
+
+[data-theme="light"] .bento-flush > .bento-tile {
+  background: #FFFFFF;
+}
+
+.bento-flush > .bento-tile:hover {
+  transform: none;
+  box-shadow: none;
+  background: #0E1729;
+}
+
+[data-theme="light"] .bento-flush > .bento-tile:hover {
+  background: #F6FAFF;
+}
+
+.bento-span-12 { grid-column: span 12; }
 .bento-span-7 { grid-column: span 7; }
 .bento-span-5 { grid-column: span 5; }
 .bento-span-6 { grid-column: span 6; }
@@ -2420,13 +2541,14 @@ details.qc-accordion .acc-body {
 }
 
 @media (max-width: 960px) {
-  .bento-span-7, .bento-span-5, .bento-span-8, .bento-span-4 { grid-column: span 12; }
+  .bento-span-7, .bento-span-5, .bento-span-8, .bento-span-4, .bento-span-12 { grid-column: span 12; }
   .bento-span-6 { grid-column: span 6; }
+  .hero-split { min-height: auto; }
 }
 
 @media (max-width: 680px) {
   .bento-span-6 { grid-column: span 12; }
-  .bento-tile { padding: 1.15rem; }
+  .bento-tile, .bento-flush > .bento-tile { padding: 1.2rem; }
 }
 
 /* Scroll-linked hero transition wrapper */
